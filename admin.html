@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#091610">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p0EiOyIigQxohroVR8K7fifzoHYhnf0j3STB5Y1oeys='; style-src 'sha256-eKK4hY/aeM6MyK/D7RwoNWDqaXtLR/G9WdlZ0x3hyA8='; connect-src https://aacihnipneknwymgcxae.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pIzpfwcy7TR1U2/z4jwm3r8LY8IRHaOlVnrnZD3T/GQ='; style-src 'sha256-Emzy8qHaqW8deAdd16dhTeTiYGflSbiO0hrBA84rDFo='; connect-src https://aacihnipneknwymgcxae.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Sweepstake Jackpot | Private Administration</title>
 <style>
 :root{color-scheme:dark;--bg:#07100e;--surface:#101d17;--surface2:#14271d;--ink:#f5f6ee;--muted:#a7b8ac;--gold:#e9c16b;--line:#334b3c;--green:#7bdbad;--red:#ffb1a3}
@@ -103,6 +103,23 @@ td:first-child{width:40%;font-weight:700}
 #test-check-result{white-space:pre-wrap}
 #test-meta{margin-top:12px}
 @media(max-width:850px){.test-grid{grid-template-columns:1fr}.test-box{padding:15px}.test-panel{padding:17px}}
+.section-links{display:flex;flex-wrap:wrap;gap:10px;margin:-5px 0 20px}
+.section-links a{padding:8px 12px;background:#14281c;border:1px solid #4a634d;border-radius:8px;font-size:13px;font-weight:700}
+.claim-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:13px}
+.claim-metrics .metric{padding:14px 11px}
+.claim-metrics .metric .value{font-size:25px}
+.claim-container{margin-top:22px}
+.claim-list table{min-width:860px}
+.claim-list td:first-child{width:auto;min-width:142px}
+.claim-list td:nth-child(2){min-width:132px}
+.claim-list .pill.approved{color:#aee5c6;background:#1a3b2a;border-color:#4c7b5c}
+.claim-list .pill.rejected{color:#ffb7a9;background:#3d211c;border-color:#92594e}
+.claim-list .pill.pending{color:#f0d393}
+.claim-actions{display:flex;flex-wrap:wrap;gap:6px}
+.claim-actions button{min-height:34px;padding:5px 10px}
+.claim-actions button.reject{color:#ffb7a9;border-color:#82564b;background:#2d1e19}
+.claim-note{margin-top:14px}
+@media(max-width:420px){.claim-metrics{gap:6px}.claim-metrics .metric{padding:10px 7px}.claim-metrics .metric .label{font-size:11px}}
 </style>
 </head>
 <body>
@@ -145,16 +162,17 @@ td:first-child{width:40%;font-weight:700}
   </section>
   <section id="dashboard-view" hidden>
     <div class="heading">
-      <div><span class="eyebrow">Management dashboard</span><h1>Welcome, Administrator</h1><p>Manage private promotion drafts, test codes and claim summaries.</p></div>
+      <div><span class="eyebrow">Management dashboard</span><h1>Welcome, Administrator</h1><p>Manage private promotions, test codes and simulated prize claims.</p></div>
       <div class="actions"><button id="refresh" class="btn secondary" type="button">Refresh</button><button id="new-draft" class="btn" type="button">+ New promotion</button></div>
     </div>
-    <div class="banner"><strong>Development mode.</strong><span>Private drafts and dummy TEST- codes only. Public entries, real winning codes and real prize claims remain disabled.</span></div>
+    <div class="banner"><strong>Development mode.</strong><span>Private drafts, dummy TEST- codes and fictional claims only. Public entries, real codes, real claims and payouts remain disabled.</span></div>
+    <nav class="section-links" aria-label="Dashboard sections"><a href="#test-panel">Test code management</a><a href="#claim-panel">Test claim management</a></nav>
     <div id="dashboard-notice" class="notice" role="status" aria-live="polite" hidden></div>
     <div class="metrics" aria-label="Live database totals">
       <div class="metric"><span class="label">Total promotions</span><span class="value" id="total-promotions">—</span><span class="fine" id="draft-count">Drafts: —</span></div>
       <div class="metric"><span class="label">Real winning codes</span><span class="value" id="total-codes">—</span><span class="fine">Issuance not enabled</span></div>
-      <div class="metric"><span class="label">Pending claims</span><span class="value" id="pending-claims">—</span><span class="fine">Awaiting review</span></div>
-      <div class="metric"><span class="label">Approved claims</span><span class="value" id="approved-claims">—</span><span class="fine">Verified records</span></div>
+      <div class="metric"><span class="label">Real pending claims</span><span class="value" id="pending-claims">—</span><span class="fine">Awaiting review</span></div>
+      <div class="metric"><span class="label">Real approved claims</span><span class="value" id="approved-claims">—</span><span class="fine">Verified records</span></div>
     </div>
     <div class="dashboard-grid">
       <section class="panel">
@@ -163,11 +181,11 @@ td:first-child{width:40%;font-weight:700}
         <div id="promotion-table" class="table-scroll" hidden><table><thead><tr><th>Promotion</th><th>Category</th><th>Status</th><th>Action</th></tr></thead><tbody id="promotion-body"></tbody></table></div>
         <p class="fine" id="list-note" hidden>Showing up to 100 most recent promotions.</p>
       </section>
-      <section class="panel"><div class="panel-head"><div><h2>Prize claims</h2><p>Summary of recorded claim statuses.</p></div></div>
+      <section class="panel"><div class="panel-head"><div><h2>Real prize claims</h2><p>Production claim totals (not enabled).</p></div></div>
         <div class="counter-row"><span>Pending</span><strong id="claims-pending">—</strong></div>
         <div class="counter-row"><span>Approved</span><strong id="claims-approved">—</strong></div>
         <div class="counter-row"><span>Rejected</span><strong id="claims-rejected">—</strong></div>
-        <p class="fine">Individual claim review will be added after code verification, privacy requirements and access testing are complete.</p>
+        <p class="fine">Simulated claim review is available in Test claim management below. Real submissions remain disabled.</p>
         <div class="note">Customer contact details and real winning codes are not available in this version.</div>
       </section>
     </div>
@@ -209,7 +227,7 @@ td:first-child{width:40%;font-weight:700}
           <div id="test-action-notice" class="notice" role="status" hidden></div>
         </div>
         <div class="test-box">
-          <h3>Check a test code</h3><p>Check whether a dummy code is recognized, expired or revoked. This does not create a claim.</p>
+          <h3>Check a test code</h3><p>Check whether a dummy code is recognized, expired or revoked. A recognized code may already have a test claim.</p>
           <form id="test-check-form" novalidate>
             <label>Test code<input id="test-check-input" type="text" maxlength="45" autocomplete="off" spellcheck="false" placeholder="TEST-…"></label>
             <button id="test-check" class="btn secondary block" type="submit" disabled>Check test code</button>
@@ -225,19 +243,55 @@ td:first-child{width:40%;font-weight:700}
         <p class="fine" id="test-meta" hidden>Showing up to 100 recent test codes. Ready means recognized for internal testing only.</p>
       </div>
     </section>
+    <section id="claim-panel" class="panel test-panel">
+      <div class="panel-head"><div><h2>Test claim management</h2><p>Simulate a winner submission and review the claim without involving any real entrant.</p></div><span class="status">Test only</span></div>
+      <div class="note">Use fictional names starting with Test and an @example.test email address. Each dummy code can be claimed only once, even if rejected. No payments or emails are sent.</div>
+      <div class="test-grid">
+        <div class="test-box">
+          <h3>Simulate a winner claim</h3><p>Enter an existing, unexpired test code that has not already been claimed.</p>
+          <form id="claim-form" novalidate>
+            <label>Test winning code<input id="claim-code" type="text" maxlength="45" required autocomplete="off" spellcheck="false" placeholder="TEST-DEMO0002"></label>
+            <label>Fictional full name<input id="claim-name" type="text" maxlength="50" required autocomplete="off" placeholder="Test Winner"></label>
+            <label>Fictional email address<input id="claim-email" type="email" maxlength="63" required autocomplete="off" spellcheck="false" placeholder="winner@example.test"></label>
+            <button class="btn block" id="claim-submit" type="submit" disabled>Submit test claim</button>
+          </form>
+          <div class="notice" id="claim-form-notice" role="status" hidden></div>
+        </div>
+        <div class="test-box">
+          <h3>Test claim summary</h3><p id="claim-total-label">Total test claims: —</p>
+          <div class="claim-metrics">
+            <div class="metric"><span class="label">Pending</span><strong class="value" id="claim-pending">—</strong></div>
+            <div class="metric"><span class="label">Approved</span><strong class="value" id="claim-approved">—</strong></div>
+            <div class="metric"><span class="label">Rejected</span><strong class="value" id="claim-rejected">—</strong></div>
+          </div>
+          <p class="fine">Approval and rejection are final for each simulated claim. Approval cannot be given to a revoked or expired test code. Approval does not release money or prizes.</p>
+        </div>
+      </div>
+      <div class="claim-container claim-list">
+        <div class="panel-head"><div><h3>Review test claims</h3><p>Review pending submissions and see their history.</p></div><button class="btn secondary small" id="claim-refresh" type="button">Refresh claims</button></div>
+        <div id="claim-list-notice" class="notice" role="status" hidden></div>
+        <div id="claim-review-notice" class="notice" role="status" hidden></div>
+        <div class="table-empty" id="claim-empty">No test claims loaded.</div>
+        <div id="claim-table" class="table-scroll" hidden><table><thead><tr><th>Test entrant</th><th>Promotion / test prize</th><th>Code</th><th>Submitted</th><th>Claim status</th><th>Review</th></tr></thead><tbody id="claim-body"></tbody></table></div>
+        <p class="fine claim-note" id="claim-meta" hidden>Showing up to 100 most recent private test claims.</p>
+      </div>
+    </section>
   </section>
 </main>
-<footer class="footer">Sweepstake Jackpot · Private administration · Version 1.4</footer>
+<footer class="footer">Sweepstake Jackpot · Private administration · Version 1.5</footer>
 <script>
 "use strict";
 const PROJECT_URL="https://aacihnipneknwymgcxae.supabase.co";
 const KEY_PATTERN=/^sb_publishable_[A-Za-z0-9_-]{15,}$/;
 const KEY_STORAGE="sj_public_project_key_v1";
+const CLAIM_NAME=/^Test [A-Za-z0-9 -]{2,45}$/;
+const CLAIM_EMAIL=/^[a-z0-9][a-z0-9._+-]{0,49}@example[.]test$/;
 const TEST_PATTERN=/^TEST-[A-Z0-9]{8,40}$/;
 const UUID_PATTERN=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const $=id=>document.getElementById(id);
 let apiKey="",accessToken="",factorId="",enrollmentPending=false,activeDraftId=null,promotions=[],generation=0,lastActivity=0,deadline=0;
 let testReady=false,testBusy=false,testSequence=0;
+let claimReady=false,claimBusy=false,claimSequence=0;
 const categoryLabels={sweepstakes:"Sweepstakes",scratch:"Scratch & Win",jackpots:"Jackpots",casino:"Casino promotions"};
 const views=["signin-view","mfa-view","dashboard-view"];
 function showView(id){views.forEach(name=>$(name).hidden=name!==id);$("logout").hidden=id==="signin-view";}
@@ -262,7 +316,7 @@ $("change-key").addEventListener("click",()=>{
 function failMessage(){return "The request could not be completed. Check your connection and try again. If it persists, contact the project owner.";}
 function resetSecrets(){
   accessToken="";factorId="";enrollmentPending=false;activeDraftId=null;promotions=[];lastActivity=0;deadline=0;
-  resetTestCodes();refreshKeyField();
+  resetTestCodes();resetTestClaims();refreshKeyField();
   $("password").value="";$("otp").value="";$("setup-key").textContent="";$("setup-key-box").hidden=true;
   $("mfa-form").hidden=true;$("enroll-box").hidden=true;$("enroll-button").hidden=false;
   $("promotion-body").replaceChildren();$("promotion-table").hidden=true;$("promotion-empty").hidden=false;$("list-note").hidden=true;
@@ -361,6 +415,7 @@ $("mfa-form").addEventListener("submit",async event=>{
       if(version!==generation)return;
       renderDashboard(data);rememberKey();showView("dashboard-view");
       await refreshTestCodes(version);
+      if(version===generation)await refreshTestClaims(version);
     }catch{
       if(version!==generation)return;
       if(!factorId){await logout("The second factor was accepted, but dashboard access was not authorized. Verify the database setup.");}
@@ -403,7 +458,7 @@ async function refreshDashboard(version){
 }
 $("refresh").addEventListener("click",()=>withButton("refresh",async version=>{
   notice("dashboard-notice");
-  try{if(await refreshDashboard(version)){notice("dashboard-notice","Dashboard refreshed.");await refreshTestCodes(version);}}catch(e){if(version!==generation)return;if(e.status===401||e.status===403){await logout("Your session is no longer authorized. Sign in again.");}else notice("dashboard-notice",failMessage(),true);}
+  try{if(await refreshDashboard(version)){notice("dashboard-notice","Dashboard refreshed.");await refreshTestCodes(version);if(version===generation)await refreshTestClaims(version);}}catch(e){if(version!==generation)return;if(e.status===401||e.status===403){await logout("Your session is no longer authorized. Sign in again.");}else notice("dashboard-notice",failMessage(),true);}
 }));
 function openDraft(p=null){
   activeDraftId=p?.id??null;$("draft-heading").textContent=p?"Edit promotion draft":"New promotion draft";
@@ -571,6 +626,7 @@ async function revokeTestCode(p){
     notice("test-action-notice",changed?"Test code revoked.":"The test code is no longer available to revoke.");
     notice("test-check-result");
     await refreshTestCodes(version);
+    if(version===generation)await refreshTestClaims(version);
   },"test-action-notice");
 }
 $("test-check-form").addEventListener("submit",event=>{
@@ -587,6 +643,117 @@ $("test-check-form").addEventListener("submit",event=>{
     $("test-check-input").value="";
   },"test-check-result");
 });
+function updateClaimControls(){
+  $("claim-submit").disabled=!claimReady||claimBusy;
+  $("claim-refresh").disabled=claimBusy;
+  for(const id of ["claim-code","claim-name","claim-email"])$(id).disabled=claimBusy;
+  for(const btn of $("claim-body").querySelectorAll("button"))btn.disabled=!claimReady||claimBusy||btn.dataset.blocked==="true";
+}
+function resetTestClaims(){
+  claimReady=false;claimBusy=false;claimSequence++;
+  $("claim-form").reset();
+  for(const id of ["claim-code","claim-name","claim-email"])$(id).value="";
+  for(const id of ["claim-pending","claim-approved","claim-rejected"])$(id).textContent="—";
+  $("claim-total-label").textContent="Total test claims: —";
+  $("claim-body").replaceChildren();$("claim-table").hidden=true;$("claim-meta").hidden=true;
+  $("claim-empty").hidden=false;$("claim-empty").textContent="No test claims loaded.";
+  for(const id of ["claim-form-notice","claim-list-notice","claim-review-notice"])notice(id);
+  updateClaimControls();
+}
+function renderTestClaims(data){
+  if(!data||!Array.isArray(data.items)||!data.counts||!Number.isSafeInteger(Number(data.counts.total)))throw new Error("Invalid claim list");
+  const counts=data.counts;
+  $("claim-total-label").textContent="Total test claims: "+numberOrDash(counts.total);
+  for(const status of ["pending","approved","rejected"])$("claim-"+status).textContent=numberOrDash(counts[status]);
+  $("claim-body").replaceChildren();
+  const items=data.items.slice(0,100).filter(p=>p&&UUID_PATTERN.test(p.id)&&/^[A-Z0-9]{4}$/.test(p.code_suffix)&&["pending","approved","rejected"].includes(p.status));
+  for(const p of items){
+    const row=document.createElement("tr");
+    testCell(row,p.claimant_name,p.claimant_email);
+    testCell(row,p.promotion_title,p.prize_label);
+    testCell(row,"TEST-…"+p.code_suffix,p.code_status==="ready"?"Test code ready":String(p.code_status??"inactive"));
+    testCell(row,testDate(p.created_at));
+    const cell=testCell(row,""),pill=document.createElement("span");
+    pill.className="pill "+p.status;pill.textContent=p.status;cell.appendChild(pill);
+    const review=testCell(row,"");
+    if(p.status==="pending"){
+      const actions=document.createElement("div");actions.className="claim-actions";
+      for(const action of ["approved","rejected"]){
+        const btn=document.createElement("button");btn.type="button";btn.className="btn secondary small"+(action==="rejected"?" reject":"");btn.textContent=action==="approved"?"Approve":"Reject";
+        if(action==="approved"&&p.code_status!=="ready"){btn.dataset.blocked="true";btn.title="The test code is not ready.";}
+        btn.addEventListener("click",()=>reviewTestClaim(p,action));actions.appendChild(btn);
+      }
+      review.appendChild(actions);
+    }else{
+      review.textContent="Reviewed "+(p.reviewed_at?testDate(p.reviewed_at):"");
+    }
+    $("claim-body").appendChild(row);
+  }
+  $("claim-empty").hidden=items.length>0;$("claim-empty").textContent="No test claims yet. Submit a fictional claim above.";
+  $("claim-table").hidden=items.length===0;$("claim-meta").hidden=items.length===0;
+  claimReady=true;updateClaimControls();
+}
+async function refreshTestClaims(version=generation){
+  const seq=++claimSequence;
+  notice("claim-list-notice");
+  try{
+    const data=await rpc("sj_admin_list_test_claims");
+    if(version!==generation||seq!==claimSequence)return false;
+    renderTestClaims(data);return true;
+  }catch(e){
+    if(version!==generation||seq!==claimSequence)return false;
+    if(e.status===401||e.status===403){await logout("Your session is no longer authorized. Sign in again.");return false;}
+    claimReady=false;updateClaimControls();
+    notice("claim-list-notice",e.status===404?"Install the V1.5 SQL update in Supabase, then refresh claims.":"Could not load the test claims. Refresh to try again.",true);
+    return false;
+  }
+}
+function claimError(e){
+  if(e.code==="23505")return "This test code already has a claim. No duplicate was added.";
+  if(e.code==="P0002")return "No matching test code or claim was found.";
+  if(e.code==="55000")return "The test code is no longer eligible, or this claim has already been reviewed. Refresh claims.";
+  if(e.code==="22023")return "Check the dummy code, fictional Test name and example.test email address.";
+  return "The request could not be confirmed. Refresh claims before retrying.";
+}
+async function claimTask(task,noticeId){
+  if(!claimReady||claimBusy)return;
+  const version=generation;
+  claimBusy=true;updateClaimControls();
+  try{await task(version);}
+  catch(e){
+    if(version!==generation)return;
+    if(e.status===401||e.status===403)await logout("Your session is no longer authorized. Sign in again.");
+    else notice(noticeId,claimError(e),true);
+  }finally{if(version===generation){claimBusy=false;updateClaimControls();}}
+}
+$("claim-refresh").addEventListener("click",()=>refreshTestClaims());
+$("claim-form").addEventListener("submit",event=>{
+  event.preventDefault();notice("claim-form-notice");
+  const p_code=$("claim-code").value.trim().toUpperCase(),p_name=$("claim-name").value.trim(),p_email=$("claim-email").value.trim().toLowerCase();
+  if(!TEST_PATTERN.test(p_code)||!CLAIM_NAME.test(p_name)||!CLAIM_EMAIL.test(p_email)){
+    notice("claim-form-notice","Use a dummy TEST- code, a fictional name starting with Test, and an email ending @example.test.",true);return;
+  }
+  claimTask(async version=>{
+    const id=await rpc("sj_admin_submit_test_claim",{p_code,p_name,p_email});
+    if(version!==generation)return;
+    if(typeof id!=="string"||!UUID_PATTERN.test(id))throw new Error("Invalid test claim result");
+    $("claim-code").value="";$("claim-name").value="";$("claim-email").value="";
+    notice("claim-form-notice","Test claim submitted. It is pending review. No real prize claim or email was sent.");
+    await refreshTestClaims(version);
+  },"claim-form-notice");
+});
+async function reviewTestClaim(p,action){
+  if(!claimReady||claimBusy||!["approved","rejected"].includes(action)||(action==="approved"&&p.code_status!=="ready"))return;
+  if(!confirm((action==="approved"?"Approve":"Reject")+" this fictional claim for test code ending "+p.code_suffix+"? This decision is final for the test claim."))return;
+  notice("claim-review-notice");
+  claimTask(async version=>{
+    const result=await rpc("sj_admin_review_test_claim",{p_id:p.id,p_decision:action});
+    if(version!==generation)return;
+    if(result!==action)throw new Error("Invalid test review result");
+    notice("claim-review-notice",action==="approved"?"Test claim approved. No prize or payment was issued.":"Test claim rejected. No real claim was affected.");
+    await refreshTestClaims(version);
+  },"claim-review-notice");
+}
 refreshKeyField();
 $("logout").addEventListener("click",()=>logout());
 for(const event of ["keydown","pointerdown","touchstart"]){document.addEventListener(event,()=>{if(accessToken)lastActivity=Date.now();},{passive:true});}
