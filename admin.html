@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#091610">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mf+/+Grt7w7tidZ4kYZoTk03tsSNMVXBjnSIirxa1zo='; style-src 'sha256-MjGkFpsbeOdVPwfM+2HN3LnueZm0OSBOg+ea4dohYiY='; connect-src https://aacihnipneknwymgcxae.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p0EiOyIigQxohroVR8K7fifzoHYhnf0j3STB5Y1oeys='; style-src 'sha256-eKK4hY/aeM6MyK/D7RwoNWDqaXtLR/G9WdlZ0x3hyA8='; connect-src https://aacihnipneknwymgcxae.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Sweepstake Jackpot | Private Administration</title>
 <style>
 :root{color-scheme:dark;--bg:#07100e;--surface:#101d17;--surface2:#14271d;--ink:#f5f6ee;--muted:#a7b8ac;--gold:#e9c16b;--line:#334b3c;--green:#7bdbad;--red:#ffb1a3}
@@ -84,6 +84,25 @@ td:first-child{width:40%;font-weight:700}
 .footer{padding:18px 28px;border-top:1px solid #ad925528;color:var(--muted);font-size:12px;text-align:center}
 @media(max-width:850px){.dashboard-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:25px 18px 42px}.header-content{padding:13px 18px}.heading{align-items:flex-start;flex-direction:column}.brand{font-size:14px}.brand-mark{width:36px;height:36px}.header-right{gap:10px}.header-link{font-size:12px}.auth-panel{padding:23px}.panel{padding:20px}.form-row{grid-template-columns:1fr}}
 @media(max-width:365px){.brand span small{font-size:9px}.header-content{gap:10px}.metric{padding:15px}.metric .value{font-size:26px}.header-link{display:none}}
+.key-setting{margin:-5px 0 15px;font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.text-button{padding:2px 0;background:none;border:0;color:var(--gold);font-size:12px;font-weight:700;text-decoration:underline}
+.test-panel{margin-top:24px}
+.test-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.test-box{padding:19px;background:#0c1912;border:1px solid #3e5746;border-radius:11px;min-width:0}
+.test-box h3{margin-bottom:4px}
+.test-box p{font-size:13px}
+.test-list{margin-top:22px}
+.test-list table{min-width:760px}
+.test-list td:first-child{width:auto;font-family:monospace;white-space:nowrap}
+.test-list td:nth-child(2){max-width:230px}
+.test-list .pill.ready{color:#b8e9cd;border-color:#4d785e;background:#214332}
+.test-list .pill.revoked,.test-list .pill.expired,.test-list .pill.inactive{color:#e6c5ac;border-color:#825c47;background:#39291e}
+.test-output{margin-top:16px;padding:16px;border:1px solid #a28a49;border-radius:10px;background:#231f13}
+.test-output textarea{font:13px/1.5 monospace;color:#f6e2ac;min-height:110px}
+.test-output .actions{margin-top:10px}
+#test-check-result{white-space:pre-wrap}
+#test-meta{margin-top:12px}
+@media(max-width:850px){.test-grid{grid-template-columns:1fr}.test-box{padding:15px}.test-panel{padding:17px}}
 </style>
 </head>
 <body>
@@ -97,7 +116,8 @@ td:first-child{width:40%;font-weight:700}
       <span class="eyebrow">Authorized access</span><h1>Admin sign-in</h1>
       <p>Use your administrator account to access the management dashboard.</p>
       <form id="login-form" autocomplete="on" novalidate>
-        <label>Supabase publishable key<input id="project-key" type="text" required autocomplete="off" spellcheck="false" placeholder="sb_publishable_…"></label>
+        <label id="key-field">Supabase publishable key<input id="project-key" type="text" required autocomplete="off" spellcheck="false" placeholder="sb_publishable_…"></label>
+        <div class="key-setting"><span id="key-caption">Your browser will remember only this public key after successful verification.</span><button hidden class="text-button" id="change-key" type="button">Change key</button></div>
         <label>Email address<input id="email" type="email" autocomplete="username" required placeholder="Your administrator email"></label>
         <label>Password<input id="password" type="password" required autocomplete="current-password" placeholder="Your administrator password"></label>
         <button id="login-button" class="btn block" type="submit">Sign in securely</button>
@@ -125,14 +145,14 @@ td:first-child{width:40%;font-weight:700}
   </section>
   <section id="dashboard-view" hidden>
     <div class="heading">
-      <div><span class="eyebrow">Management dashboard</span><h1>Welcome, Administrator</h1><p>Manage promotion drafts and monitor your prize claim system.</p></div>
+      <div><span class="eyebrow">Management dashboard</span><h1>Welcome, Administrator</h1><p>Manage private promotion drafts, test codes and claim summaries.</p></div>
       <div class="actions"><button id="refresh" class="btn secondary" type="button">Refresh</button><button id="new-draft" class="btn" type="button">+ New promotion</button></div>
     </div>
-    <div class="banner"><strong>Development mode.</strong><span>Only draft promotions can be saved. Public entries, code issuance and real prize claims remain disabled.</span></div>
+    <div class="banner"><strong>Development mode.</strong><span>Private drafts and dummy TEST- codes only. Public entries, real winning codes and real prize claims remain disabled.</span></div>
     <div id="dashboard-notice" class="notice" role="status" aria-live="polite" hidden></div>
     <div class="metrics" aria-label="Live database totals">
       <div class="metric"><span class="label">Total promotions</span><span class="value" id="total-promotions">—</span><span class="fine" id="draft-count">Drafts: —</span></div>
-      <div class="metric"><span class="label">Winning codes</span><span class="value" id="total-codes">—</span><span class="fine">Issuance not enabled</span></div>
+      <div class="metric"><span class="label">Real winning codes</span><span class="value" id="total-codes">—</span><span class="fine">Issuance not enabled</span></div>
       <div class="metric"><span class="label">Pending claims</span><span class="value" id="pending-claims">—</span><span class="fine">Awaiting review</span></div>
       <div class="metric"><span class="label">Approved claims</span><span class="value" id="approved-claims">—</span><span class="fine">Verified records</span></div>
     </div>
@@ -148,7 +168,7 @@ td:first-child{width:40%;font-weight:700}
         <div class="counter-row"><span>Approved</span><strong id="claims-approved">—</strong></div>
         <div class="counter-row"><span>Rejected</span><strong id="claims-rejected">—</strong></div>
         <p class="fine">Individual claim review will be added after code verification, privacy requirements and access testing are complete.</p>
-        <div class="note">No winner contact details or winning codes are exposed through this dashboard.</div>
+        <div class="note">Customer contact details and real winning codes are not available in this version.</div>
       </section>
     </div>
     <section id="draft-editor" class="panel form-panel" hidden>
@@ -164,24 +184,85 @@ td:first-child{width:40%;font-weight:700}
       </form>
       <div id="draft-notice" class="notice" role="status" aria-live="polite" hidden></div>
     </section>
+    <section id="test-panel" class="panel test-panel">
+      <div class="panel-head"><div><h2>Test code management</h2><p>Generate or import dummy codes for private promotion drafts.</p></div><span class="status">Test only</span></div>
+      <div class="note">All codes start with TEST-. They have no cash value, cannot be redeemed, and must not be distributed to real entrants. Real partner codes are not accepted.</div>
+      <div class="test-grid">
+        <div class="test-box">
+          <h3>Add test codes</h3><p>Give a batch the same test prize label and expiry.</p>
+          <form id="test-create-form" novalidate>
+            <label>Promotion draft<select id="test-promotion" required><option value="">Choose a draft</option></select></label>
+            <div class="form-row">
+              <label>Method<select id="test-method"><option value="generate">Generate new codes</option><option value="import">Import dummy codes</option></select></label>
+              <label>Valid for (days)<input id="test-days" type="number" min="1" max="90" step="1" value="30"></label>
+            </div>
+            <label>Test prize label<input id="test-prize" type="text" maxlength="100" placeholder="e.g. Sample reward (no value)" required></label>
+            <label id="test-quantity-field">Quantity (1–20)<input id="test-quantity" type="number" min="1" max="20" step="1" value="5"></label>
+            <label id="test-import-field" hidden>Dummy codes, one per line<textarea id="test-import" maxlength="2500" spellcheck="false" placeholder="TEST-DEMO1234"></textarea></label>
+            <button id="test-save" class="btn block" type="submit" disabled>Generate test codes</button>
+          </form>
+          <div id="test-output" class="test-output" hidden>
+            <h3>Generated test codes</h3><p class="fine">Copy these now if you want to use them for internal testing. Full codes cannot be recovered from the list.</p>
+            <textarea id="test-output-text" aria-label="Generated dummy codes" readonly spellcheck="false"></textarea>
+            <div class="actions"><button class="btn small secondary" id="test-copy" type="button">Copy codes</button><button class="btn small secondary" id="test-clear" type="button">Clear display</button></div>
+          </div>
+          <div id="test-action-notice" class="notice" role="status" hidden></div>
+        </div>
+        <div class="test-box">
+          <h3>Check a test code</h3><p>Check whether a dummy code is recognized, expired or revoked. This does not create a claim.</p>
+          <form id="test-check-form" novalidate>
+            <label>Test code<input id="test-check-input" type="text" maxlength="45" autocomplete="off" spellcheck="false" placeholder="TEST-…"></label>
+            <button id="test-check" class="btn secondary block" type="submit" disabled>Check test code</button>
+          </form>
+          <div id="test-check-result" class="notice" role="status" hidden></div>
+        </div>
+      </div>
+      <div class="test-list">
+        <div class="panel-head"><div><h3>Test code inventory <span id="test-count" class="pill">—</span></h3><p>Only the last four characters are displayed after a code is saved.</p></div><button class="btn secondary small" id="test-refresh" type="button">Refresh list</button></div>
+        <div id="test-notice" class="notice" role="status" hidden></div>
+        <div id="test-empty" class="table-empty"><strong>No test codes loaded</strong>Sign in and connect the V1.4 database functions.</div>
+        <div class="table-scroll" id="test-table" hidden><table><thead><tr><th>Code</th><th>Promotion / test prize</th><th>Source</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead><tbody id="test-body"></tbody></table></div>
+        <p class="fine" id="test-meta" hidden>Showing up to 100 recent test codes. Ready means recognized for internal testing only.</p>
+      </div>
+    </section>
   </section>
 </main>
-<footer class="footer">Sweepstake Jackpot · Private administration · Version 1.3</footer>
+<footer class="footer">Sweepstake Jackpot · Private administration · Version 1.4</footer>
 <script>
 "use strict";
 const PROJECT_URL="https://aacihnipneknwymgcxae.supabase.co";
 const KEY_PATTERN=/^sb_publishable_[A-Za-z0-9_-]{15,}$/;
+const KEY_STORAGE="sj_public_project_key_v1";
+const TEST_PATTERN=/^TEST-[A-Z0-9]{8,40}$/;
 const UUID_PATTERN=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const $=id=>document.getElementById(id);
 let apiKey="",accessToken="",factorId="",enrollmentPending=false,activeDraftId=null,promotions=[],generation=0,lastActivity=0,deadline=0;
+let testReady=false,testBusy=false,testSequence=0;
 const categoryLabels={sweepstakes:"Sweepstakes",scratch:"Scratch & Win",jackpots:"Jackpots",casino:"Casino promotions"};
 const views=["signin-view","mfa-view","dashboard-view"];
 function showView(id){views.forEach(name=>$(name).hidden=name!==id);$("logout").hidden=id==="signin-view";}
 function notice(id,message="",error=false){const node=$(id);node.textContent=message;node.hidden=!message;node.classList.toggle("error",error);}
 function isPublishable(key){return KEY_PATTERN.test(key);}
+function savedKey(){
+  try{const key=localStorage.getItem(KEY_STORAGE)||"";return isPublishable(key)?key:"";}catch{return "";}
+}
+function refreshKeyField(){
+  const key=savedKey();
+  if(key){$("project-key").value=key;$("key-field").hidden=true;$("change-key").hidden=false;$("key-caption").textContent="Public project key remembered on this browser.";}
+  else{$("key-field").hidden=false;$("change-key").hidden=true;$("key-caption").textContent="Only the public project key will be remembered after verification.";}
+}
+function rememberKey(){
+  try{if(isPublishable(apiKey))localStorage.setItem(KEY_STORAGE,apiKey);}catch{}
+  refreshKeyField();
+}
+$("change-key").addEventListener("click",()=>{
+  try{localStorage.removeItem(KEY_STORAGE);}catch{}
+  $("project-key").value="";$("key-field").hidden=false;$("change-key").hidden=true;$("key-caption").textContent="Enter the current publishable key.";$("project-key").focus();
+});
 function failMessage(){return "The request could not be completed. Check your connection and try again. If it persists, contact the project owner.";}
 function resetSecrets(){
   accessToken="";factorId="";enrollmentPending=false;activeDraftId=null;promotions=[];lastActivity=0;deadline=0;
+  resetTestCodes();refreshKeyField();
   $("password").value="";$("otp").value="";$("setup-key").textContent="";$("setup-key-box").hidden=true;
   $("mfa-form").hidden=true;$("enroll-box").hidden=true;$("enroll-button").hidden=false;
   $("promotion-body").replaceChildren();$("promotion-table").hidden=true;$("promotion-empty").hidden=false;$("list-note").hidden=true;
@@ -278,7 +359,8 @@ $("mfa-form").addEventListener("submit",async event=>{
       // The database—not the browser—verifies the admin's AAL2 token.
       const data=await rpc("sj_admin_dashboard");
       if(version!==generation)return;
-      renderDashboard(data);showView("dashboard-view");
+      renderDashboard(data);rememberKey();showView("dashboard-view");
+      await refreshTestCodes(version);
     }catch{
       if(version!==generation)return;
       if(!factorId){await logout("The second factor was accepted, but dashboard access was not authorized. Verify the database setup.");}
@@ -312,6 +394,7 @@ function renderDashboard(data){
     row.appendChild(action);$("promotion-body").appendChild(row);
   }
   $("promotion-empty").hidden=promotions.length>0;$("promotion-table").hidden=promotions.length===0;$("list-note").hidden=promotions.length<100;
+  syncPromotionChoices();
 }
 async function refreshDashboard(version){
   const data=await rpc("sj_admin_dashboard");
@@ -320,7 +403,7 @@ async function refreshDashboard(version){
 }
 $("refresh").addEventListener("click",()=>withButton("refresh",async version=>{
   notice("dashboard-notice");
-  try{if(await refreshDashboard(version))notice("dashboard-notice","Dashboard refreshed.");}catch(e){if(version!==generation)return;if(e.status===401||e.status===403){await logout("Your session is no longer authorized. Sign in again.");}else notice("dashboard-notice",failMessage(),true);}
+  try{if(await refreshDashboard(version)){notice("dashboard-notice","Dashboard refreshed.");await refreshTestCodes(version);}}catch(e){if(version!==generation)return;if(e.status===401||e.status===403){await logout("Your session is no longer authorized. Sign in again.");}else notice("dashboard-notice",failMessage(),true);}
 }));
 function openDraft(p=null){
   activeDraftId=p?.id??null;$("draft-heading").textContent=p?"Edit promotion draft":"New promotion draft";
@@ -349,6 +432,162 @@ $("draft-form").addEventListener("submit",async event=>{
     }catch(e){if(version!==generation)return;if(e.status===401||e.status===403){await logout("Your session is no longer authorized. Sign in again.");}else notice("draft-notice","Could not save the draft. Check the details and try again.",true);}
   });
 });
+function syncPromotionChoices(){
+  const select=$("test-promotion"), previous=select.value;
+  select.replaceChildren(new Option("Choose a draft",""));
+  for(const p of promotions.filter(p=>p.status==="draft"))select.add(new Option(String(p.title??"Draft"),p.id));
+  if([...select.options].some(o=>o.value===previous))select.value=previous;
+  updateTestControls();
+}
+function updateTestControls(){
+  $("test-save").disabled=!testReady||testBusy||!$("test-promotion").value;
+  $("test-check").disabled=!testReady||testBusy;
+  $("test-refresh").disabled=testBusy;
+  for(const btn of $("test-body").querySelectorAll("button"))btn.disabled=!testReady||testBusy;
+  for(const id of ["test-promotion","test-method","test-days","test-prize","test-quantity","test-import","test-check-input"])$(id).disabled=testBusy;
+}
+function clearTestOutput(){$("test-output-text").value="";$("test-output").hidden=true;}
+function resetTestCodes(){
+  testReady=false;testBusy=false;testSequence++;
+  clearTestOutput();$("test-create-form").reset();$("test-check-form").reset();$("test-import").value="";
+  $("test-quantity-field").hidden=false;$("test-import-field").hidden=true;$("test-save").textContent="Generate test codes";
+  $("test-body").replaceChildren();$("test-table").hidden=true;$("test-meta").hidden=true;$("test-empty").hidden=false;
+  $("test-empty").textContent="No test codes loaded.";$("test-count").textContent="—";
+  for(const id of ["test-notice","test-action-notice","test-check-result"])notice(id);
+  syncPromotionChoices();
+}
+function testDate(value){
+  const d=new Date(value);return Number.isFinite(d.getTime())?d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"—";
+}
+function testCell(row,text,small){
+  const cell=document.createElement("td");cell.textContent=String(text??"");
+  if(small){const line=document.createElement("div");line.className="fine";line.textContent=String(small);cell.appendChild(line);}
+  row.appendChild(cell);return cell;
+}
+function renderTestCodes(data){
+  if(!data||!Array.isArray(data.items)||!Number.isSafeInteger(Number(data.total)))throw new Error("Invalid test list");
+  $("test-count").textContent=numberOrDash(data.total);
+  $("test-body").replaceChildren();
+  const items=data.items.slice(0,100).filter(p=>p&&UUID_PATTERN.test(p.id)&&/^[A-Z0-9]{4}$/.test(p.code_suffix));
+  for(const p of items){
+    const row=document.createElement("tr");
+    testCell(row,"TEST-…"+p.code_suffix);
+    testCell(row,p.promotion_title,p.prize_label);
+    testCell(row,p.source==="imported"?"Imported":"Generated");
+    testCell(row,testDate(p.expires_at));
+    const statusCell=testCell(row,""),pill=document.createElement("span");
+    const status=["ready","revoked","expired","inactive"].includes(p.status)?p.status:"inactive";
+    pill.className="pill "+status;pill.textContent=status==="ready"?"Test ready":status;statusCell.appendChild(pill);
+    const action=testCell(row,"");
+    if(status==="ready"){const btn=document.createElement("button");btn.type="button";btn.className="btn small secondary";btn.textContent="Revoke";btn.addEventListener("click",()=>revokeTestCode(p));action.appendChild(btn);}
+    else action.textContent="—";
+    $("test-body").appendChild(row);
+  }
+  $("test-empty").hidden=items.length>0;$("test-empty").textContent="No test codes yet. Generate or import a dummy batch above.";
+  $("test-table").hidden=items.length===0;$("test-meta").hidden=items.length===0;
+  testReady=true;updateTestControls();
+}
+async function refreshTestCodes(version=generation){
+  const seq=++testSequence;
+  notice("test-notice");
+  try{
+    const data=await rpc("sj_admin_test_codes");
+    if(version!==generation||seq!==testSequence)return false;
+    renderTestCodes(data);return true;
+  }catch(e){
+    if(version!==generation||seq!==testSequence)return false;
+    if(e.status===401||e.status===403){await logout("Your session is no longer authorized. Sign in again.");return false;}
+    testReady=false;updateTestControls();
+    notice("test-notice",e.status===404?"Install the V1.4 SQL update in Supabase, then refresh this list.":"Could not load the test code list. Refresh to try again.",true);
+    return false;
+  }
+}
+function codeError(e){
+  if(e.code==="23505")return "A duplicate code was found. Nothing from this batch was added.";
+  if(e.code==="22023")return "Check the draft, test prize, validity period and code format.";
+  return "The request could not be confirmed. Refresh the list before retrying; the server may have received it.";
+}
+async function testTask(task,noticeId){
+  if(!testReady||testBusy)return;
+  const version=generation;
+  testBusy=true;updateTestControls();
+  try{await task(version);}
+  catch(e){
+    if(version!==generation)return;
+    if(e.status===401||e.status===403)await logout("Your session is no longer authorized. Sign in again.");
+    else notice(noticeId,codeError(e),true);
+  }finally{if(version===generation){testBusy=false;updateTestControls();}}
+}
+$("test-promotion").addEventListener("change",updateTestControls);
+$("test-method").addEventListener("change",()=>{
+  const importing=$("test-method").value==="import";
+  $("test-import-field").hidden=!importing;$("test-quantity-field").hidden=importing;
+  $("test-save").textContent=importing?"Import test codes":"Generate test codes";
+  notice("test-action-notice");
+});
+$("test-clear").addEventListener("click",clearTestOutput);
+$("test-copy").addEventListener("click",async()=>{
+  const value=$("test-output-text").value;if(!value)return;
+  try{await navigator.clipboard.writeText(value);notice("test-action-notice","Test codes copied.");}
+  catch{$("test-output-text").focus();$("test-output-text").select();notice("test-action-notice","Press Ctrl+C to copy the selected test codes.");}
+});
+$("test-refresh").addEventListener("click",()=>refreshTestCodes());
+$("test-create-form").addEventListener("submit",event=>{
+  event.preventDefault();notice("test-action-notice");
+  const p_promotion_id=$("test-promotion").value,p_prize_label=$("test-prize").value.trim(),p_valid_days=Number($("test-days").value),p_quantity=Number($("test-quantity").value),importing=$("test-method").value==="import";
+  const p_codes=importing?$("test-import").value.split(/\r?\n/).map(v=>v.trim().toUpperCase()).filter(Boolean):[];
+  if(!UUID_PATTERN.test(p_promotion_id)||!p_prize_label||p_prize_label.length>100||!Number.isInteger(p_valid_days)||p_valid_days<1||p_valid_days>90){
+    notice("test-action-notice","Select a draft, enter a test prize label and choose 1–90 days.",true);return;
+  }
+  if(importing&&(p_codes.length<1||p_codes.length>50||p_codes.some(v=>!TEST_PATTERN.test(v)))){
+    notice("test-action-notice","Enter 1–50 dummy codes, one per line. Each must start TEST- followed by 8–40 letters or digits.",true);return;
+  }
+  if(importing&&new Set(p_codes).size!==p_codes.length){notice("test-action-notice","Your import contains duplicate codes. Remove duplicates and try again.",true);return;}
+  if(!importing&&(!Number.isInteger(p_quantity)||p_quantity<1||p_quantity>20)){notice("test-action-notice","Choose 1–20 test codes.",true);return;}
+  testTask(async version=>{
+    clearTestOutput();
+    if(importing){
+      const added=await rpc("sj_admin_import_test_codes",{p_promotion_id,p_codes,p_prize_label,p_valid_days});
+      if(version!==generation)return;
+      if(added!==p_codes.length)throw new Error("Unexpected import result");
+      $("test-import").value="";
+      notice("test-action-notice",added+" dummy codes imported. No real codes were issued.");
+    }else{
+      const codes=await rpc("sj_admin_generate_test_codes",{p_promotion_id,p_quantity,p_prize_label,p_valid_days});
+      if(version!==generation)return;
+      if(!Array.isArray(codes)||codes.length!==p_quantity||codes.some(v=>typeof v!=="string"||!TEST_PATTERN.test(v)))throw new Error("Unexpected generation result");
+      $("test-output-text").value=codes.join("\n");$("test-output").hidden=false;
+      notice("test-action-notice",codes.length+" test codes generated. Copy them before clearing the display.");
+    }
+    await refreshTestCodes(version);
+  },"test-action-notice");
+});
+async function revokeTestCode(p){
+  if(!testReady||testBusy||!confirm("Revoke test code ending "+p.code_suffix+"? It will no longer pass the private test check."))return;
+  testTask(async version=>{
+    const changed=await rpc("sj_admin_revoke_test_code",{p_id:p.id});
+    if(version!==generation)return;
+    if(typeof changed!=="boolean")throw new Error("Unexpected revoke result");
+    notice("test-action-notice",changed?"Test code revoked.":"The test code is no longer available to revoke.");
+    notice("test-check-result");
+    await refreshTestCodes(version);
+  },"test-action-notice");
+}
+$("test-check-form").addEventListener("submit",event=>{
+  event.preventDefault();notice("test-check-result");
+  const p_code=$("test-check-input").value.trim().toUpperCase();
+  if(!TEST_PATTERN.test(p_code)){notice("test-check-result","Enter a dummy TEST- code only.",true);return;}
+  testTask(async version=>{
+    const data=await rpc("sj_admin_check_test_code",{p_code});
+    if(version!==generation)return;
+    const labels={ready:"Recognized for internal testing only.",revoked:"This dummy code was revoked.",expired:"This dummy code expired.",inactive:"The promotion is no longer a draft.",not_found:"No matching dummy code was found."};
+    if(!data||!Object.hasOwn(labels,data.status))throw new Error("Unexpected check result");
+    const detail=data.status==="ready"?"\n"+String(data.promotion_title??"")+" · "+String(data.prize_label??"")+"\nExpires "+testDate(data.expires_at):"";
+    notice("test-check-result",labels[data.status]+detail,data.status!=="ready");
+    $("test-check-input").value="";
+  },"test-check-result");
+});
+refreshKeyField();
 $("logout").addEventListener("click",()=>logout());
 for(const event of ["keydown","pointerdown","touchstart"]){document.addEventListener(event,()=>{if(accessToken)lastActivity=Date.now();},{passive:true});}
 setInterval(()=>{if(accessToken&&(Date.now()-lastActivity>15*60*1000||Date.now()>=deadline))logout("Your session ended for security. Sign in again.");},5000);
