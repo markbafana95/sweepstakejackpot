@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#091610">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CRc+N5paxP5kRLXQUfyL/Y+g6NvQOKEVOvLiZ0wzQMA='; style-src 'sha256-LGupI1elLqWqSCd6iZgpznLS5myZza95LqqGhPVJrSk='; connect-src https://aacihnipneknwymgcxae.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0rlcJ6mRNMSDnlDmXDafaPl9wXMKh0mokgtCw5J2zjE='; style-src 'sha256-z7W2HkMmFG8BpJHBe9DsKGcXccIGX3SIDwcN2EwITHY='; connect-src https://aacihnipneknwymgcxae.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Sweepstake Jackpot | Private Administration</title>
 <style>
 :root{color-scheme:dark;--bg:#07100e;--surface:#101d17;--surface2:#14271d;--ink:#f5f6ee;--muted:#a7b8ac;--gold:#e9c16b;--line:#334b3c;--green:#7bdbad;--red:#ffb1a3}
@@ -121,7 +121,7 @@ td:first-child{width:40%;font-weight:700}
 .claim-note{margin-top:14px}
 @media(max-width:420px){.claim-metrics{gap:6px}.claim-metrics .metric{padding:10px 7px}.claim-metrics .metric .label{font-size:11px}}
 
-/* V2.0: flexible private cash prize planning */
+/* V2.1: private launch preparation */
 .dashboard-grid{grid-template-columns:minmax(0,1fr)}
 .promotion-panel,.form-panel,.preview-panel{min-width:0;max-width:none}
 .promotion-toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(140px,1fr) minmax(140px,1fr);gap:12px;margin-bottom:8px}
@@ -140,6 +140,18 @@ td:first-child{width:40%;font-weight:700}
 .prize-row input,.prize-row select{width:100%;min-width:0}
 .cash-summary{margin:16px 0 0;padding:12px;border:1px solid #546548;border-radius:9px;color:var(--gold);background:#17271b;overflow-wrap:anywhere;font-weight:600;font-size:14px}
 .preview-card .cash-summary{margin:0 0 16px}
+.launch-plan{border:1px solid #405a47;border-radius:11px;padding:17px;margin:0 0 18px;background:#0c1912;min-width:0}
+.launch-plan legend{color:#f5f6ee;font-size:16px;font-weight:700;padding:0 6px}
+.launch-plan .section-heading{margin:20px 0 12px;padding-top:14px;border-top:1px solid #344b3b;font-size:15px;color:var(--gold)}
+.launch-plan .section-heading:first-of-type{margin-top:8px;padding-top:0;border-top:0}
+.launch-plan .form-row>*{min-width:0}
+.launch-plan .note{margin-bottom:0}
+.launch-summary{font-size:13px;color:var(--muted);margin:12px 0;overflow-wrap:anywhere}
+.preview-card .launch-details{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;border-top:1px solid #657b5655;margin-bottom:12px}
+.preview-card .launch-details li{margin:0;padding:10px 0;border-bottom:1px solid #657b5655}
+.preview-card .launch-details strong{display:block;color:#e9c16b;font-size:12px;margin-bottom:3px}
+.preview-card .launch-details span{white-space:pre-wrap}
+@media(max-width:550px){.launch-plan{padding:12px}.preview-card .launch-details{grid-template-columns:1fr}}
 .preview-panel{margin-top:20px}
 .preview-card{padding:24px;border:1px solid #bca56066;border-radius:14px;max-width:780px;background:radial-gradient(ellipse at top right,#254c38,#0d1a13 72%);overflow-wrap:anywhere}
 .preview-card h3{font-size:clamp(24px,4vw,35px);line-height:1.14;color:var(--gold);margin:12px 0}
@@ -244,6 +256,37 @@ td:first-child{width:40%;font-weight:700}
           <p class="fine">Enter an amount like 1500.00, without a currency symbol or commas. You can change or remove planned amounts at any time while the promotion is a draft.</p>
           <p class="cash-summary" id="cash-plan-summary" role="status" aria-live="polite">No cash amounts set.</p>
         </fieldset>
+        <fieldset class="launch-plan"><legend>Launch preparation</legend>
+          <p class="fine">Private planning only. Leave undecided items blank. These settings do not accept entries, run a draw, verify eligibility or open a promotion.</p>
+          <h3 class="section-heading">Sponsor and eligibility</h3>
+          <div class="form-row">
+            <label>Sponsor / business name (optional)<input id="launch-sponsor" maxlength="180" type="text" placeholder="Legal sponsor name, when decided"></label>
+            <label>Proposed market<select id="launch-market"><option value="">Not set</option><option value="CA">Canada</option><option value="US">United States</option><option value="BOTH">Canada and United States</option></select></label>
+          </div>
+          <div class="form-row">
+            <label>Eligible regions and exclusions<textarea id="launch-regions" maxlength="800" placeholder="List proposed states, provinces, territories and exclusions after review."></textarea></label>
+            <label>Proposed minimum age<input id="launch-age" type="number" min="18" max="120" step="1" placeholder="Not set"></label>
+          </div>
+          <h3 class="section-heading">Entry plan</h3>
+          <label>Proposed entry method<select id="launch-entry"><option value="">Not set</option><option value="free_web">Free online entry</option><option value="free_mail">Free mail-in entry</option><option value="free_both">Free online and mail-in entry</option><option value="free_other">Other free entry method (to be planned)</option></select></label>
+          <div class="form-row">
+            <label>Maximum entries per person<input id="launch-limit" type="number" min="1" max="100000" step="1" placeholder="Not set"></label>
+            <label>Entry limit period<select id="launch-period"><option value="">Not set</option><option value="promotion">Per promotion</option><option value="day">Per day</option></select></label>
+          </div>
+          <p class="fine">Free-entry planning only. No purchase, payment or actual entry processing is configured here.</p>
+          <h3 class="section-heading">Draw and claim timing</h3>
+          <label>Proposed time zone<select id="launch-zone"><option value="">Not set</option><option value="America/St_Johns">Newfoundland — St. John’s</option><option value="America/Halifax">Atlantic — Halifax</option><option value="America/Toronto">Eastern — Toronto</option><option value="America/New_York">Eastern — New York</option><option value="America/Winnipeg">Central — Winnipeg</option><option value="America/Chicago">Central — Chicago</option><option value="America/Regina">Saskatchewan — Regina</option><option value="America/Edmonton">Mountain — Edmonton</option><option value="America/Denver">Mountain — Denver</option><option value="America/Phoenix">Arizona — Phoenix</option><option value="America/Vancouver">Pacific — Vancouver</option><option value="America/Los_Angeles">Pacific — Los Angeles</option><option value="America/Anchorage">Alaska — Anchorage</option><option value="Pacific/Honolulu">Hawaii — Honolulu</option><option value="UTC">UTC</option></select></label>
+          <div class="form-row">
+            <label>Proposed draw date<input id="launch-draw" type="date" min="2000-01-01" max="2200-12-31"></label>
+            <label>Proposed claim deadline<input id="launch-claim" type="date" min="2000-01-01" max="2200-12-31"></label>
+          </div>
+          <label>Winner selection / notification plan<textarea id="launch-draw-notes" maxlength="1200" placeholder="Describe the proposed selection, notification and verification process. Do not enter entrant data."></textarea></label>
+          <h3 class="section-heading">Rules and review</h3>
+          <label>Rules preparation status<select id="launch-rules-status"><option value="">Not set</option><option value="drafting">Drafting rules</option><option value="review_requested">Review requested</option><option value="reviewed">Review reported (not independently verified)</option></select></label>
+          <p class="fine">The rules URL above is optional for a draft. The selected review status is an internal note, not a legal determination.</p>
+          <p class="launch-summary" id="launch-summary" role="status" aria-live="polite"></p>
+          <div class="note"><strong>Before a live launch:</strong> independently review the rules, eligibility, entry process, prize funding, privacy and security. This planner cannot authorize a launch or require bank details.</div>
+        </fieldset>
         <div class="form-actions promo-actions"><button id="preview-draft" class="btn secondary" type="button">Preview draft</button><button id="cancel-draft" class="btn secondary" type="button">Cancel</button><button id="save-draft" class="btn" type="submit">Save private draft</button></div>
       </form>
       <div id="draft-notice" class="notice" role="status" aria-live="polite" hidden></div>
@@ -258,6 +301,9 @@ td:first-child{width:40%;font-weight:700}
         <h4>Planned prizes</h4><ul id="preview-prizes"></ul>
         <p class="cash-summary" id="preview-cash-summary"></p>
         <p class="fine" id="preview-rules"></p>
+        <h4>Private launch plan</h4>
+        <ul class="launch-details" id="preview-launch-details"></ul>
+        <p class="launch-summary" id="preview-launch-summary"></p>
         <div class="note">Planning only. Dates, amounts and quantities are estimates, not confirmed funding, an offer, or a live prize inventory.</div>
       </article>
     </section>
@@ -337,7 +383,7 @@ td:first-child{width:40%;font-weight:700}
     </section>
   </section>
 </main>
-<footer class="footer">Sweepstake Jackpot · Private administration · Version 2.0</footer>
+<footer class="footer">Sweepstake Jackpot · Private administration · Version 2.1</footer>
 <script>
 "use strict";
 const PROJECT_URL="https://aacihnipneknwymgcxae.supabase.co";
@@ -353,6 +399,12 @@ let testReady=false,testBusy=false,testSequence=0;
 let claimReady=false,claimBusy=false,claimSequence=0;
 let prizeRows=[],planBusy=false;
 const categoryLabels={sweepstakes:"Sweepstakes",scratch:"Scratch & Win",jackpots:"Jackpots",casino:"Casino promotions"};
+const launchFields={"sponsor": "launch-sponsor", "market": "launch-market", "regions": "launch-regions", "minimum_age": "launch-age", "entry_method": "launch-entry", "entry_limit": "launch-limit", "limit_period": "launch-period", "timezone": "launch-zone", "draw_on": "launch-draw", "claim_deadline": "launch-claim", "rules_status": "launch-rules-status", "draw_notes": "launch-draw-notes"};
+const marketLabels={"CA": "Canada", "US": "United States", "BOTH": "Canada and United States"};
+const entryLabels={"free_web": "Free online entry", "free_mail": "Free mail-in entry", "free_both": "Free online and mail-in entry", "free_other": "Other free entry method (to be planned)"};
+const periodLabels={"promotion": "Per promotion", "day": "Per day"};
+const zoneLabels={"America/St_Johns": "Newfoundland — St. John’s", "America/Halifax": "Atlantic — Halifax", "America/Toronto": "Eastern — Toronto", "America/New_York": "Eastern — New York", "America/Winnipeg": "Central — Winnipeg", "America/Chicago": "Central — Chicago", "America/Regina": "Saskatchewan — Regina", "America/Edmonton": "Mountain — Edmonton", "America/Denver": "Mountain — Denver", "America/Phoenix": "Arizona — Phoenix", "America/Vancouver": "Pacific — Vancouver", "America/Los_Angeles": "Pacific — Los Angeles", "America/Anchorage": "Alaska — Anchorage", "Pacific/Honolulu": "Hawaii — Honolulu", "UTC": "UTC"};
+const rulesLabels={"drafting": "Drafting rules", "review_requested": "Review requested", "reviewed": "Review reported (not independently verified)"};
 const views=["signin-view","mfa-view","dashboard-view"];
 function showView(id){views.forEach(name=>$(name).hidden=name!==id);$("logout").hidden=id==="signin-view";}
 function notice(id,message="",error=false){const node=$(id);node.textContent=message;node.hidden=!message;node.classList.toggle("error",error);}
@@ -546,8 +598,8 @@ $("refresh").addEventListener("click",()=>withButton("refresh",async version=>{
 }));
 function clearPreview(){
   $("promotion-preview").hidden=true;
-  for(const id of ["preview-title","preview-meta","preview-description","preview-rules","preview-cash-summary"])$(id).textContent="";
-  $("preview-prizes").replaceChildren();
+  for(const id of ["preview-title","preview-meta","preview-description","preview-rules","preview-cash-summary","preview-launch-summary"])$(id).textContent="";
+  $("preview-prizes").replaceChildren();$("preview-launch-details").replaceChildren();
 }
 function showPromotionPreview(p){
   $("preview-title").textContent=String(p.title||"Untitled promotion");
@@ -563,6 +615,7 @@ function showPromotionPreview(p){
     li.textContent=(entry.quantity===null?"":String(entry.quantity)+" × ")+String(entry.label)+detail;$("preview-prizes").appendChild(li);
   }
   $("preview-cash-summary").textContent=cashSummary(items);
+  renderLaunchPreview(p);
   $("promotion-preview").hidden=false;$("preview-title").focus();
 }
 $("close-preview").addEventListener("click",clearPreview);
@@ -603,6 +656,7 @@ function collectPrizeRows(){
 }
 function updateCashSummary(){
   $("cash-plan-summary").textContent=cashSummary(collectPrizeRows());
+  updateLaunchSummary();
 }
 function resetPrizes(items=[]){
   prizeRows=[];$("prize-rows").replaceChildren();
@@ -636,6 +690,72 @@ function validPlanDate(value){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(value)||value<"2000-01-01"||value>"2200-12-31")return false;
   const d=new Date(value+"T00:00:00Z");return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===value;
 }
+function collectLaunch(){
+  const plan={};
+  for(const [key,id] of Object.entries(launchFields)){
+    const value=$(id).value.trim();
+    if(value)plan[key]=value;
+  }
+  return plan;
+}
+function setLaunchInputs(plan={}){
+  for(const [key,id] of Object.entries(launchFields)){
+    $(id).value=typeof plan?.[key]==="string"?plan[key]:"";
+    $(id).disabled=planBusy;
+  }
+  updateLaunchSummary();
+}
+function checkLaunch(plan,starts,ends){
+  if((plan.sponsor||"").length>180||(plan.regions||"").length>800||(plan.draw_notes||"").length>1200)return "Shorten the launch planning notes.";
+  for(const [key,choices] of [["market",marketLabels],["entry_method",entryLabels],["limit_period",periodLabels],["timezone",zoneLabels],["rules_status",rulesLabels]]){
+    if(plan[key]&&!Object.hasOwn(choices,plan[key]))return "Choose valid launch planning options.";
+  }
+  if(plan.minimum_age&&(!/^[1-9][0-9]{1,2}$/.test(plan.minimum_age)||Number(plan.minimum_age)<18||Number(plan.minimum_age)>120))return "Use a whole-number proposed minimum age from 18 to 120, or leave it blank.";
+  if(plan.entry_limit&&(!/^[1-9][0-9]{0,5}$/.test(plan.entry_limit)||Number(plan.entry_limit)>100000))return "Enter a whole-number entry limit from 1 to 100000, or leave it blank.";
+  if(Boolean(plan.entry_limit)!==Boolean(plan.limit_period))return "Set both the entry limit and its period, or leave both blank.";
+  const draw=plan.draw_on,claim=plan.claim_deadline;
+  if(!validPlanDate(draw)||!validPlanDate(claim))return "Use valid proposed draw and claim dates.";
+  if((draw&&((ends&&draw<ends)||(starts&&draw<starts)))||(claim&&((draw&&claim<draw)||(ends&&claim<ends)||(starts&&claim<starts))))return "The planned draw and claim dates must follow the entry period; the claim deadline cannot precede the draw.";
+  return "";
+}
+function launchSummary(p){
+  const plan=p.launch_plan||{};
+  const error=checkLaunch(plan,p.starts_on,p.ends_on);
+  if(error)return error;
+  const missing=[];
+  if(!plan.sponsor)missing.push("sponsor");
+  if(!plan.market||!plan.regions||!plan.minimum_age)missing.push("eligibility details");
+  if(!plan.entry_method||!plan.entry_limit||!plan.limit_period)missing.push("entry settings");
+  if(!p.starts_on||!p.ends_on||!plan.timezone)missing.push("entry dates / time zone");
+  if(!plan.draw_on||!plan.claim_deadline||!plan.draw_notes)missing.push("draw and claim plan");
+  if(!p.official_rules_url||plan.rules_status!=="reviewed")missing.push("rules and review");
+  if(!Array.isArray(p.prizes)||!p.prizes.length||p.prizes.some(t=>parseCashCents(t.cash_amount)===null))missing.push("cash prize estimates");
+  return missing.length?"Still to plan or review: "+missing.join(" · ")+".":"Planning fields are filled in. Funding and independent launch review are still required; nothing is published.";
+}
+function updateLaunchSummary(){
+  $("launch-summary").textContent=launchSummary({
+    launch_plan:collectLaunch(),starts_on:$("draft-start").value,ends_on:$("draft-end").value,
+    official_rules_url:$("draft-rules").value.trim(),prizes:collectPrizeRows()
+  });
+}
+function renderLaunchPreview(p){
+  const plan=p.launch_plan||{};
+  const items=[
+    ["Sponsor",plan.sponsor],["Proposed market",marketLabels[plan.market]],["Eligible regions / exclusions",plan.regions],
+    ["Proposed minimum age",plan.minimum_age],["Entry method",entryLabels[plan.entry_method]],
+    ["Entry limit",plan.entry_limit&&periodLabels[plan.limit_period]?plan.entry_limit+" "+periodLabels[plan.limit_period].toLowerCase():""],
+    ["Time zone",zoneLabels[plan.timezone]],["Draw date",plan.draw_on],["Claim deadline",plan.claim_deadline],
+    ["Rules status",rulesLabels[plan.rules_status]],["Selection / notification",plan.draw_notes]
+  ];
+  $("preview-launch-details").replaceChildren();
+  for(const [label,value] of items){
+    const li=document.createElement("li"),heading=document.createElement("strong"),detail=document.createElement("span");
+    heading.textContent=label;detail.textContent=value||"Not set";
+    li.appendChild(heading);li.appendChild(detail);$("preview-launch-details").appendChild(li);
+  }
+  $("preview-launch-summary").textContent=launchSummary(p);
+}
+for(const id of [...Object.values(launchFields),"draft-start","draft-end","draft-rules"])$(id).addEventListener("input",updateLaunchSummary);
 function readDraft(){
   const p_title=$("draft-title").value.trim(),p_category=$("draft-category").value,p_description=$("draft-description").value.trim(),p_rules_url=$("draft-rules").value.trim(),p_id=activeDraftId;
   const p_starts_on=$("draft-start").value||null,p_ends_on=$("draft-end").value||null;
@@ -650,19 +770,21 @@ function readDraft(){
       p.cash_amount=cashDecimal(cents);
     }
   }
-  return {p_id,p_title,p_category,p_description,p_rules_url,p_starts_on,p_ends_on,p_prizes};
+  const p_launch=collectLaunch(),launchError=checkLaunch(p_launch,p_starts_on,p_ends_on);
+  if(launchError)return {error:launchError};
+  return {p_id,p_title,p_category,p_description,p_rules_url,p_starts_on,p_ends_on,p_prizes,p_launch};
 }
 function clearPlanEditor(){
   activeDraftId=null;$("draft-form").reset();
   for(const id of ["draft-title","draft-category","draft-description","draft-rules","draft-start","draft-end"])$(id).value="";
-  resetPrizes();notice("draft-notice");$("draft-editor").hidden=true;
+  resetPrizes();setLaunchInputs();notice("draft-notice");$("draft-editor").hidden=true;
 }
 function openDraft(p=null){
   if(planBusy||p&&p.status!=="draft")return;
   clearPreview();activeDraftId=p?.id??null;$("draft-heading").textContent=p?"Edit promotion draft":"New promotion draft";
   $("draft-title").value=p?.title??"";$("draft-category").value=p?.category??"";$("draft-description").value=p?.description??"";$("draft-rules").value=p?.official_rules_url??"";
   $("draft-start").value=p?.starts_on??"";$("draft-end").value=p?.ends_on??"";
-  resetPrizes(Array.isArray(p?.prizes)?p.prizes:[]);
+  resetPrizes(Array.isArray(p?.prizes)?p.prizes:[]);setLaunchInputs(p?.launch_plan);
   notice("draft-notice");$("draft-editor").hidden=false;$("draft-title").focus();
 }
 function closeDraft(){if(!planBusy){clearPlanEditor();clearPreview();}}
@@ -670,11 +792,12 @@ $("new-draft").addEventListener("click",()=>openDraft());
 $("cancel-draft").addEventListener("click",closeDraft);
 $("preview-draft").addEventListener("click",()=>{
   const draft=readDraft();if(draft.error){notice("draft-notice",draft.error,true);return;}
-  notice("draft-notice");showPromotionPreview({title:draft.p_title,category:draft.p_category,description:draft.p_description,official_rules_url:draft.p_rules_url,starts_on:draft.p_starts_on,ends_on:draft.p_ends_on,prizes:draft.p_prizes});
+  notice("draft-notice");showPromotionPreview({title:draft.p_title,category:draft.p_category,description:draft.p_description,official_rules_url:draft.p_rules_url,starts_on:draft.p_starts_on,ends_on:draft.p_ends_on,prizes:draft.p_prizes,launch_plan:draft.p_launch});
 });
 function setPlanBusy(value){
   planBusy=value;
   for(const id of ["new-draft","save-draft","cancel-draft","preview-draft","draft-title","draft-category","draft-description","draft-rules","draft-start","draft-end"])$(id).disabled=value;
+  for(const id of Object.values(launchFields))$(id).disabled=value;
   updatePrizeControls();renderPromotionList();
 }
 async function reloadPlanData(version){
@@ -687,7 +810,7 @@ $("draft-form").addEventListener("submit",async event=>{
   const draft=readDraft();if(draft.error){notice("draft-notice",draft.error,true);return;}
   const version=generation;setPlanBusy(true);
   try{
-    const saved=await rpc("sj_admin_save_cash_promotion_plan",draft);
+    const saved=await rpc("sj_admin_save_launch_plan",draft);
     if(version!==generation)return;
     if(typeof saved!=="string"||!UUID_PATTERN.test(saved))throw new Error("Invalid save result");
     clearPlanEditor();clearPreview();
@@ -696,7 +819,7 @@ $("draft-form").addEventListener("submit",async event=>{
   }catch(e){
     if(version!==generation)return;
     if(e.status===401||e.status===403)await logout("Your session is no longer authorized. Sign in again.");
-    else notice("draft-notice",e.status===404?"Install the V2.0 SQL update before saving.":"Could not confirm the save. Refresh before retrying and check the draft details.",true);
+    else notice("draft-notice",e.status===404?"Install the V2.1 SQL update before saving.":"Could not confirm the save. Refresh before retrying and check the draft details.",true);
   }finally{if(version===generation)setPlanBusy(false);}
 });
 async function changeArchive(p,archive){
