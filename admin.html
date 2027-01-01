@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#091610">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0rlcJ6mRNMSDnlDmXDafaPl9wXMKh0mokgtCw5J2zjE='; style-src 'sha256-z7W2HkMmFG8BpJHBe9DsKGcXccIGX3SIDwcN2EwITHY='; connect-src https://aacihnipneknwymgcxae.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O6dPduN3uKM4y51ZiWAmpDUXxPLHBwXzHoGUEBvGorY='; style-src 'sha256-rrprdyg6/mhtrvhpAPVT5kROoqdNtrSh+b2bALGsdu8='; connect-src https://aacihnipneknwymgcxae.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Sweepstake Jackpot | Private Administration</title>
 <style>
 :root{color-scheme:dark;--bg:#07100e;--surface:#101d17;--surface2:#14271d;--ink:#f5f6ee;--muted:#a7b8ac;--gold:#e9c16b;--line:#334b3c;--green:#7bdbad;--red:#ffb1a3}
@@ -100,6 +100,19 @@ td:first-child{width:40%;font-weight:700}
 .test-output{margin-top:16px;padding:16px;border:1px solid #a28a49;border-radius:10px;background:#231f13}
 .test-output textarea{font:13px/1.5 monospace;color:#f6e2ac;min-height:110px}
 .test-output .actions{margin-top:10px}
+.draw-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin-bottom:12px}
+.draw-head label{margin:0}
+.draw-head button{min-height:45px}
+.draw-summary{padding:14px;border:1px solid #52634f;border-radius:10px;background:#14251b;margin-bottom:15px;overflow-wrap:anywhere}
+.draw-summary p{margin:4px 0 0;font-size:13px}
+.draw-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.draw-metrics .metric{padding:12px}
+.draw-metrics .value{font-size:25px}
+.draw-history{margin-top:20px}
+.draw-winner-item{border-top:1px solid #987c414b;padding:12px 0;overflow-wrap:anywhere}
+.draw-winner-item:first-child{border-top:0;padding-top:0}
+.draw-winner-item input{font-family:monospace;margin:8px 0;color:#f6e2ac}
+@media(max-width:540px){.draw-head{grid-template-columns:1fr}.draw-metrics{gap:6px}.draw-metrics .metric{padding:9px}.draw-metrics .label{font-size:11px}}
 #test-check-result{white-space:pre-wrap}
 #test-meta{margin-top:12px}
 @media(max-width:850px){.test-grid{grid-template-columns:1fr}.test-box{padding:15px}.test-panel{padding:17px}}
@@ -208,7 +221,7 @@ td:first-child{width:40%;font-weight:700}
       <div class="actions"><button id="refresh" class="btn secondary" type="button">Refresh</button><button id="new-draft" class="btn" type="button">+ New promotion</button></div>
     </div>
     <div class="banner"><strong>Development mode.</strong><span>Private drafts, dummy TEST- codes and fictional claims only. Public entries, real codes, real claims and payouts remain disabled.</span></div>
-    <nav class="section-links" aria-label="Dashboard sections"><a href="#promotion-panel">Promotion management</a><a href="#test-panel">Test code management</a><a href="#claim-panel">Test claim management</a></nav>
+    <nav class="section-links" aria-label="Dashboard sections"><a href="#promotion-panel">Promotion management</a><a href="#draw-panel">Test entries &amp; draw</a><a href="#test-panel">Test code management</a><a href="#claim-panel">Test claim management</a></nav>
     <div id="dashboard-notice" class="notice" role="status" aria-live="polite" hidden></div>
     <div class="metrics" aria-label="Live database totals">
       <div class="metric"><span class="label">Total promotions</span><span class="value" id="total-promotions">—</span><span class="fine" id="draft-count">Drafts: —</span></div>
@@ -307,6 +320,67 @@ td:first-child{width:40%;font-weight:700}
         <div class="note">Planning only. Dates, amounts and quantities are estimates, not confirmed funding, an offer, or a live prize inventory.</div>
       </article>
     </section>
+    <section id="draw-panel" class="panel test-panel">
+      <div class="panel-head"><div><h2>Test entries &amp; draw</h2><p>Rehearse one private random draw per sweepstakes draft.</p></div><span class="status">Test only</span></div>
+      <div class="note">Fictional data only. Uses the saved country, minimum age and entry limit as test conditions. Regions, actual entry dates, funding and real-world eligibility are not verified. No public registration, real winners, payment or email.</div>
+      <div class="draw-head">
+        <label>Promotion draft<select id="draw-promotion"><option value="">Choose a promotion</option></select></label>
+        <button type="button" class="btn secondary" id="draw-load" disabled>Refresh test round</button>
+      </div>
+      <div id="draw-notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div id="draw-summary" class="draw-summary">
+        <strong id="draw-status">Choose a promotion</strong>
+        <p id="draw-config">Start with an unarchived Sweepstakes draft that has saved online entry settings.</p>
+      </div>
+      <button id="draw-start" class="btn" type="button" hidden disabled>Start private test round</button>
+      <div id="draw-workspace" hidden>
+        <div class="draw-metrics">
+          <div class="metric"><span class="label">Accepted entries</span><strong class="value" id="draw-entry-count">0</strong></div>
+          <div class="metric"><span class="label">Distinct test emails</span><strong class="value" id="draw-person-count">0</strong></div>
+          <div class="metric"><span class="label">Test winners</span><strong class="value" id="draw-winner-count">0</strong></div>
+        </div>
+        <div class="test-grid">
+          <div class="test-box">
+            <h3>Register a fictional entrant</h3><p>Use a Test name and an @example.test email. Limits are enforced per normalized fictional email; no identity is verified.</p>
+            <form id="draw-entry-form" novalidate>
+              <label>Fictional name<input id="draw-name" type="text" maxlength="50" autocomplete="off" placeholder="Test Entrant One"></label>
+              <label>Fictional email<input id="draw-email" type="email" maxlength="63" autocomplete="off" placeholder="entrant1@example.test"></label>
+              <div class="form-row">
+                <label>Fictional age<input id="draw-age" type="number" min="1" max="120" step="1" placeholder="22"></label>
+                <label>Fictional country<select id="draw-country"><option value="">Select</option><option value="CA">Canada</option><option value="US">United States</option></select></label>
+              </div>
+              <button id="draw-entry-submit" type="submit" class="btn block" disabled>Add test entry</button>
+            </form>
+            <p class="fine">Maximum 200 accepted entries per rehearsal.</p>
+          </div>
+          <div class="test-box">
+            <h3>Run random test draw</h3><p>Each accepted entry gets a chance. One winner per fictional email. The test draw closes the round and cannot be rerun.</p>
+            <form id="draw-run-form" novalidate>
+              <label>Number of test winners (1–20)<input id="draw-quantity" type="number" min="1" max="20" step="1" value="1"></label>
+              <label>Dummy prize label<input id="draw-prize" type="text" maxlength="80" placeholder="Sample reward"></label>
+              <label>Dummy code valid for (days)<input id="draw-days" type="number" min="1" max="90" step="1" value="30"></label>
+              <button id="draw-run" type="submit" class="btn block" disabled>Run test draw</button>
+            </form>
+            <p class="fine">This uses a random database shuffle of the accepted entries, not a certified public draw.</p>
+          </div>
+        </div>
+        <div class="test-output" id="draw-output" hidden>
+          <h3>New dummy winning codes</h3><p>Save these fictional codes now. Only their last four characters are retained in the list. Use the matching fictional winner details in the admin claim form.</p>
+          <div id="draw-output-list"></div>
+          <button id="draw-output-clear" class="btn secondary small" type="button">Clear displayed codes</button>
+        </div>
+        <div class="draw-history">
+          <h3>Accepted test entries</h3>
+          <div class="table-empty" id="draw-entry-empty">No test entries yet.</div>
+          <div class="table-scroll" id="draw-entry-table" hidden><table><thead><tr><th>Fictional entrant</th><th>Country</th><th>Age</th><th>Entered</th></tr></thead><tbody id="draw-entry-body"></tbody></table></div>
+        </div>
+        <div class="draw-history">
+          <h3>Test winners and claim status</h3><p class="fine">Refresh this test round after claim review to see the updated status.</p>
+          <div class="table-empty" id="draw-winner-empty">No test draw completed yet.</div>
+          <div class="table-scroll" id="draw-winner-table" hidden><table><thead><tr><th>Fictional winner</th><th>Dummy prize</th><th>Code</th><th>Test claim</th></tr></thead><tbody id="draw-winner-body"></tbody></table></div>
+        </div>
+      </div>
+    </section>
     <section id="test-panel" class="panel test-panel">
       <div class="panel-head"><div><h2>Test code management</h2><p>Generate or import dummy codes for private promotion drafts.</p></div><span class="status">Test only</span></div>
       <div class="note">All codes start with TEST-. They have no cash value, cannot be redeemed, and must not be distributed to real entrants. Real partner codes are not accepted.</div>
@@ -383,7 +457,7 @@ td:first-child{width:40%;font-weight:700}
     </section>
   </section>
 </main>
-<footer class="footer">Sweepstake Jackpot · Private administration · Version 2.1</footer>
+<footer class="footer">Sweepstake Jackpot · Private administration · Version 2.2</footer>
 <script>
 "use strict";
 const PROJECT_URL="https://aacihnipneknwymgcxae.supabase.co";
@@ -398,6 +472,7 @@ let apiKey="",accessToken="",factorId="",enrollmentPending=false,activeDraftId=n
 let testReady=false,testBusy=false,testSequence=0;
 let claimReady=false,claimBusy=false,claimSequence=0;
 let prizeRows=[],planBusy=false;
+let drawState=null,drawBusy=false,drawSelectedId="";
 const categoryLabels={sweepstakes:"Sweepstakes",scratch:"Scratch & Win",jackpots:"Jackpots",casino:"Casino promotions"};
 const launchFields={"sponsor": "launch-sponsor", "market": "launch-market", "regions": "launch-regions", "minimum_age": "launch-age", "entry_method": "launch-entry", "entry_limit": "launch-limit", "limit_period": "launch-period", "timezone": "launch-zone", "draw_on": "launch-draw", "claim_deadline": "launch-claim", "rules_status": "launch-rules-status", "draw_notes": "launch-draw-notes"};
 const marketLabels={"CA": "Canada", "US": "United States", "BOTH": "Canada and United States"};
@@ -428,7 +503,7 @@ $("change-key").addEventListener("click",()=>{
 function failMessage(){return "The request could not be completed. Check your connection and try again. If it persists, contact the project owner.";}
 function resetSecrets(){
   accessToken="";factorId="";enrollmentPending=false;activeDraftId=null;promotions=[];lastActivity=0;deadline=0;
-  resetTestCodes();resetTestClaims();refreshKeyField();
+  resetTestCodes();resetTestClaims();resetDraw();refreshKeyField();
   planBusy=false;clearPlanEditor();clearPreview();
   $("promotion-search").value="";$("promotion-category").value="";$("promotion-status").value="";
   $("promotion-empty").textContent="No promotions loaded.";
@@ -553,7 +628,7 @@ function renderDashboard(data){
   $("claims-rejected").textContent=numberOrDash(c.rejected);
   promotions=data.promotions.slice(0,100).filter(p=>p&&UUID_PATTERN.test(p.id));
   renderPromotionList();
-  syncPromotionChoices();
+  syncPromotionChoices();syncDrawChoices();
 }
 function dateLabel(value){return typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)?value:"Not set";}
 function makeButton(text,handler){
@@ -1064,7 +1139,7 @@ function claimError(e){
   if(e.code==="23505")return "This test code already has a claim. No duplicate was added.";
   if(e.code==="P0002")return "No matching test code or claim was found.";
   if(e.code==="55000")return "The test code is no longer eligible, or this claim has already been reviewed. Refresh claims.";
-  if(e.code==="22023")return "Check the dummy code, fictional Test name and example.test email address.";
+  if(e.code==="22023")return "Check the dummy code and fictional details. Draw-linked codes require the selected winner’s exact name and email.";
   return "The request could not be confirmed. Refresh claims before retrying.";
 }
 async function claimTask(task,noticeId){
@@ -1106,6 +1181,181 @@ async function reviewTestClaim(p,action){
     await refreshTestClaims(version);
   },"claim-review-notice");
 }
+function clearDrawOutput(){
+  $("draw-output-list").replaceChildren();$("draw-output").hidden=true;
+}
+function resetDraw(){
+  drawBusy=false;drawState=null;drawSelectedId="";clearDrawOutput();
+  $("draw-promotion").replaceChildren(new Option("Choose a promotion",""));$("draw-promotion").value="";
+  for(const id of ["draw-name","draw-email","draw-age","draw-country","draw-prize"])$(id).value="";
+  $("draw-quantity").value="1";$("draw-days").value="30";
+  notice("draw-notice");renderDraw(null);
+}
+function syncDrawChoices(){
+  const select=$("draw-promotion"),previous=select.value;
+  select.replaceChildren(new Option("Choose a promotion",""));
+  for(const p of promotions.filter(p=>["draft","archived"].includes(p.status))){
+    select.add(new Option(String(p.title??"Draft")+(p.status==="archived"?" (archived)":""),p.id));
+  }
+  select.value=[...select.options].some(o=>o.value===previous)?previous:"";
+  if(!select.value){clearDrawOutput();renderDraw(null);}
+  drawSelectedId=select.value;
+  if(select.value&&!drawBusy)refreshDraw();
+  updateDrawControls();
+}
+function openDrawRound(){
+  return Boolean(drawState?.round&&!drawState.round.drawn_at&&drawState.can_change===true);
+}
+function updateDrawControls(){
+  const selected=UUID_PATTERN.test($("draw-promotion").value),open=openDrawRound(),busy=drawBusy;
+  $("draw-promotion").disabled=busy;
+  $("draw-load").disabled=busy||!selected;
+  $("draw-start").hidden=!(drawState&&drawState.can_change===true&&!drawState.round);
+  $("draw-start").disabled=busy||$("draw-start").hidden;
+  $("draw-entry-submit").disabled=busy||!open||drawState.entries.length>=200;
+  $("draw-run").disabled=busy||!open||Number(drawState.unique_count)<1;
+  for(const id of ["draw-name","draw-email","draw-age","draw-country","draw-quantity","draw-prize","draw-days"])$(id).disabled=busy||!open;
+}
+function renderDraw(data){
+  drawState=data;
+  $("draw-workspace").hidden=!data?.round;
+  const round=data?.round;
+  if(!data){
+    $("draw-status").textContent=$("draw-promotion").value?"Refresh to load the test round":"Choose a promotion";
+    $("draw-config").textContent="Start with an unarchived Sweepstakes draft that has saved online entry settings.";
+  }else if(!round){
+    $("draw-status").textContent=data.can_change?"No test round started":"Read-only promotion";
+    $("draw-config").textContent=data.can_change?"Starting snapshots the saved entry conditions. Use a new draft for another rehearsal.":"Only an unarchived Sweepstakes draft can start a test round.";
+  }else{
+    $("draw-status").textContent=round.drawn_at?"Test draw completed":data.can_change?"Test round open":"Test round inactive";
+    $("draw-config").textContent="Saved test conditions: "+(marketLabels[round.market]||round.market)+" · Age "+round.minimum_age+"+ · "+round.entry_limit+" "+(periodLabels[round.limit_period]||round.limit_period).toLowerCase()+" per fictional email"+(round.limit_period==="day"?" · "+round.timezone:"")+". "+(round.drawn_at?"Entries are closed.":"Settings frozen for this rehearsal.");
+  }
+  $("draw-entry-body").replaceChildren();$("draw-winner-body").replaceChildren();
+  const entries=Array.isArray(data?.entries)?data.entries:[],winners=Array.isArray(data?.winners)?data.winners:[];
+  $("draw-entry-count").textContent=String(entries.length);
+  $("draw-person-count").textContent=numberOrDash(data?.unique_count??0);
+  $("draw-winner-count").textContent=String(winners.length);
+  for(const entry of entries){
+    const row=document.createElement("tr");
+    testCell(row,entry.entrant_name,entry.entrant_email);testCell(row,marketLabels[entry.country]||entry.country);
+    testCell(row,entry.age);testCell(row,testDate(entry.created_at));$("draw-entry-body").appendChild(row);
+  }
+  for(const winner of winners){
+    const row=document.createElement("tr");
+    testCell(row,winner.entrant_name,winner.entrant_email);testCell(row,winner.prize_label);
+    testCell(row,"TEST-…"+winner.code_suffix,winner.code_status);
+    testCell(row,winner.claim_status||"Not submitted");$("draw-winner-body").appendChild(row);
+  }
+  $("draw-entry-table").hidden=!entries.length;$("draw-entry-empty").hidden=Boolean(entries.length);
+  $("draw-winner-table").hidden=!winners.length;$("draw-winner-empty").hidden=Boolean(winners.length);
+  updateDrawControls();
+}
+async function loadDraw(version,id){
+  const data=await rpc("sj_admin_test_draw_view",{p_promotion_id:id});
+  if(version!==generation||$("draw-promotion").value!==id)return false;
+  if(!data||typeof data.can_change!=="boolean"||!Array.isArray(data.entries)||!Array.isArray(data.winners)||!Number.isSafeInteger(Number(data.unique_count)))throw new Error("Invalid test-round response");
+  renderDraw(data);return true;
+}
+function drawError(e){
+  if(e.status===404)return "Install the V2.2 SQL update in Supabase first.";
+  if(e.code==="23505")return "This fictional email has already reached its entry limit.";
+  if(e.code==="54000")return "This test round has reached 200 accepted entries.";
+  if(e.code==="22023")return "Check the saved test conditions, fictional name/email, country, age, entry limit or draw settings.";
+  if(e.code==="55000")return "The promotion or test round is no longer open. Refresh the round.";
+  return "Could not confirm the request. Refresh the test round before trying again. A completed draw cannot be repeated.";
+}
+async function drawTask(task){
+  const id=$("draw-promotion").value,version=generation;
+  if(drawBusy||!UUID_PATTERN.test(id)||!accessToken)return;
+  drawBusy=true;updateDrawControls();notice("draw-notice");
+  try{await task(version,id);}
+  catch(e){
+    if(version!==generation||$("draw-promotion").value!==id)return;
+    if(e.status===401||e.status===403)await logout("Your session is no longer authorized. Sign in again.");
+    else{
+      // Clear stale state on a failed request. Keep one-time winning codes
+      // already received. Refresh from the server before permitting mutation.
+      renderDraw(null);notice("draw-notice",drawError(e),true);
+      try{await loadDraw(version,id);}catch{}
+    }
+  }finally{if(version===generation){drawBusy=false;updateDrawControls();}}
+}
+function refreshDraw(){return drawTask((version,id)=>loadDraw(version,id));}
+$("draw-promotion").addEventListener("change",()=>{
+  if(!$("draw-output").hidden&&!confirm("Switch promotions and clear the displayed dummy codes? Save them first; full codes cannot be recovered.")){$("draw-promotion").value=drawSelectedId;return;}
+  drawSelectedId=$("draw-promotion").value;clearDrawOutput();renderDraw(null);notice("draw-notice");
+  for(const id of ["draw-name","draw-email","draw-age","draw-country","draw-prize"])$(id).value="";
+  return refreshDraw();
+});
+$("draw-load").addEventListener("click",refreshDraw);
+$("draw-start").addEventListener("click",()=>{
+  if(!drawState||drawState.round||!drawState.can_change)return;
+  if(!confirm("Start a private test round using the saved entry settings? Those conditions will be frozen for this rehearsal."))return;
+  return drawTask(async(version,id)=>{
+    const result=await rpc("sj_admin_start_test_draw",{p_promotion_id:id});
+    if(version!==generation)return;
+    if(result!==true)throw new Error("Invalid round start result");
+    await loadDraw(version,id);
+    if(version===generation)notice("draw-notice","Private test round started. No public entry is open.");
+  });
+});
+$("draw-entry-form").addEventListener("submit",event=>{
+  event.preventDefault();if(!openDrawRound()||drawBusy)return;
+  const p_name=$("draw-name").value.trim(),p_email=$("draw-email").value.trim().toLowerCase(),p_age=Number($("draw-age").value),p_country=$("draw-country").value,round=drawState.round;
+  if(!CLAIM_NAME.test(p_name)||!CLAIM_EMAIL.test(p_email)||!Number.isInteger(p_age)||p_age<1||p_age>120||!["CA","US"].includes(p_country)){
+    notice("draw-notice","Enter a fictional Test name, @example.test email, age and country.",true);return;
+  }
+  if(p_age<Number(round.minimum_age)||(round.market!=="BOTH"&&round.market!==p_country)){
+    notice("draw-notice","Test entrant does not meet the saved country or minimum-age condition.",true);return;
+  }
+  return drawTask(async(version,id)=>{
+    const result=await rpc("sj_admin_submit_test_entry",{p_promotion_id:id,p_name,p_email,p_age,p_country});
+    if(version!==generation)return;
+    if(typeof result!=="string"||!UUID_PATTERN.test(result))throw new Error("Invalid entry result");
+    await loadDraw(version,id);
+    if(version===generation)notice("draw-notice","Fictional entry accepted. No public entry or email was sent.");
+  });
+});
+function showDrawOutput(results){
+  clearDrawOutput();
+  for(const item of results){
+    const box=document.createElement("div"),title=document.createElement("strong"),email=document.createElement("div"),code=document.createElement("input");
+    box.className="draw-winner-item";
+    title.textContent="Test winner "+item.winner_number+" — "+item.entrant_name;
+    email.className="fine";email.textContent=item.entrant_email+" · "+item.prize_label;
+    code.type="text";code.readOnly=true;code.value=item.code;code.setAttribute?.("aria-label","Dummy winning code");code.spellcheck=false;
+    box.appendChild(title);box.appendChild(email);box.appendChild(code);
+    const btn=makeButton("Fill test claim form",()=>{
+      if(!accessToken||claimBusy)return;
+      $("claim-code").value=item.code;$("claim-name").value=item.entrant_name;$("claim-email").value=item.entrant_email;
+      notice("claim-form-notice","Selected fictional winner loaded. Click Submit test claim to continue.");
+      $("claim-code").focus();
+    });
+    box.appendChild(btn);$("draw-output-list").appendChild(box);
+  }
+  $("draw-output").hidden=false;
+}
+$("draw-output-clear").addEventListener("click",()=>{
+  if(confirm("Clear the full displayed dummy codes? The saved history shows only their suffixes."))clearDrawOutput();
+});
+$("draw-run-form").addEventListener("submit",event=>{
+  event.preventDefault();if(!openDrawRound()||drawBusy)return;
+  const p_quantity=Number($("draw-quantity").value),p_prize_label=$("draw-prize").value.trim(),p_valid_days=Number($("draw-days").value);
+  if(!Number.isInteger(p_quantity)||p_quantity<1||p_quantity>20||p_quantity>Number(drawState.unique_count)||!p_prize_label||p_prize_label.length>80||!Number.isInteger(p_valid_days)||p_valid_days<1||p_valid_days>90){
+    notice("draw-notice","Choose 1–20 winners, no more than distinct test emails; provide a dummy prize label and 1–90 days.",true);return;
+  }
+  if(!confirm("Run the random private test draw now? It closes this round and generates dummy codes. No real prizes or payments."))return;
+  return drawTask(async(version,id)=>{
+    const results=await rpc("sj_admin_run_test_draw",{p_promotion_id:id,p_quantity,p_prize_label,p_valid_days});
+    if(version!==generation)return;
+    if(!Array.isArray(results)||results.length!==p_quantity||results.some(x=>!x||!TEST_PATTERN.test(x.code)||!CLAIM_NAME.test(x.entrant_name)||!CLAIM_EMAIL.test(x.entrant_email)))throw new Error("Invalid test draw result");
+    showDrawOutput(results);await loadDraw(version,id);
+    if(version===generation){
+      notice("draw-notice","Test draw complete. Save the one-time dummy codes below.");
+      await refreshTestCodes(version);
+    }
+  });
+});
 refreshKeyField();
 $("logout").addEventListener("click",()=>logout());
 for(const event of ["keydown","pointerdown","touchstart"]){document.addEventListener(event,()=>{if(accessToken)lastActivity=Date.now();},{passive:true});}
