@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#091610">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pIzpfwcy7TR1U2/z4jwm3r8LY8IRHaOlVnrnZD3T/GQ='; style-src 'sha256-Emzy8qHaqW8deAdd16dhTeTiYGflSbiO0hrBA84rDFo='; connect-src https://aacihnipneknwymgcxae.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n0GZWNrULVDPwvHzaamWUbZ0WkSOuICS9L344bRLEdc='; style-src 'sha256-GnDINC7kyt3kQ4VR2za05RDSITXv08FtUtSmsyF67/M='; connect-src https://aacihnipneknwymgcxae.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Sweepstake Jackpot | Private Administration</title>
 <style>
 :root{color-scheme:dark;--bg:#07100e;--surface:#101d17;--surface2:#14271d;--ink:#f5f6ee;--muted:#a7b8ac;--gold:#e9c16b;--line:#334b3c;--green:#7bdbad;--red:#ffb1a3}
@@ -120,6 +120,33 @@ td:first-child{width:40%;font-weight:700}
 .claim-actions button.reject{color:#ffb7a9;border-color:#82564b;background:#2d1e19}
 .claim-note{margin-top:14px}
 @media(max-width:420px){.claim-metrics{gap:6px}.claim-metrics .metric{padding:10px 7px}.claim-metrics .metric .label{font-size:11px}}
+
+/* V1.8: private planning workspace */
+.dashboard-grid{grid-template-columns:minmax(0,1fr)}
+.promotion-panel,.form-panel,.preview-panel{min-width:0;max-width:none}
+.promotion-toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(140px,1fr) minmax(140px,1fr);gap:12px;margin-bottom:8px}
+.promotion-panel table{min-width:760px}
+.promotion-panel td:first-child{width:31%}
+.promotion-panel td:nth-child(2){width:16%}
+.promotion-panel td:nth-child(3){width:20%}
+.promotion-panel .pill.archived{color:#c4cbbf;background:#30362e;border-color:#647266}
+.promo-actions{display:flex;flex-wrap:wrap;gap:6px}
+.promo-actions .btn{min-height:36px;padding:5px 10px}
+.prize-plan{border:1px solid #405a47;border-radius:11px;padding:17px;margin:0 0 18px;background:#0c1912;min-width:0}
+.prize-plan .panel-head{margin-bottom:10px}
+.prize-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,130px) auto;gap:10px;align-items:end;margin-top:10px}
+.prize-row label{margin:0;min-width:0}
+.prize-row .btn{min-height:45px}
+.preview-panel{margin-top:20px}
+.preview-card{padding:24px;border:1px solid #bca56066;border-radius:14px;max-width:780px;background:radial-gradient(ellipse at top right,#254c38,#0d1a13 72%);overflow-wrap:anywhere}
+.preview-card h3{font-size:clamp(24px,4vw,35px);line-height:1.14;color:var(--gold);margin:12px 0}
+.preview-card p{white-space:pre-wrap}
+.preview-card ul{padding-left:21px;color:#d7e3d7;margin:10px 0 18px}
+.preview-card li{margin:7px 0}
+.preview-card .preview-meta{color:#dce5d7;font-size:14px}
+.preview-card .fine{margin:0}
+.preview-card .note{margin:18px 0 0}
+@media(max-width:850px){.promotion-toolbar{grid-template-columns:1fr}.promotion-toolbar label{margin-bottom:3px}.prize-row{grid-template-columns:1fr 1fr}.prize-row label:first-child{grid-column:1/-1}.preview-card{padding:17px}}
 </style>
 </head>
 <body>
@@ -166,7 +193,7 @@ td:first-child{width:40%;font-weight:700}
       <div class="actions"><button id="refresh" class="btn secondary" type="button">Refresh</button><button id="new-draft" class="btn" type="button">+ New promotion</button></div>
     </div>
     <div class="banner"><strong>Development mode.</strong><span>Private drafts, dummy TEST- codes and fictional claims only. Public entries, real codes, real claims and payouts remain disabled.</span></div>
-    <nav class="section-links" aria-label="Dashboard sections"><a href="#test-panel">Test code management</a><a href="#claim-panel">Test claim management</a></nav>
+    <nav class="section-links" aria-label="Dashboard sections"><a href="#promotion-panel">Promotion management</a><a href="#test-panel">Test code management</a><a href="#claim-panel">Test claim management</a></nav>
     <div id="dashboard-notice" class="notice" role="status" aria-live="polite" hidden></div>
     <div class="metrics" aria-label="Live database totals">
       <div class="metric"><span class="label">Total promotions</span><span class="value" id="total-promotions">—</span><span class="fine" id="draft-count">Drafts: —</span></div>
@@ -175,11 +202,16 @@ td:first-child{width:40%;font-weight:700}
       <div class="metric"><span class="label">Real approved claims</span><span class="value" id="approved-claims">—</span><span class="fine">Verified records</span></div>
     </div>
     <div class="dashboard-grid">
-      <section class="panel">
-        <div class="panel-head"><div><h2>Promotions</h2><p>Manage the information for upcoming promotions.</p></div><span class="status">Draft editor</span></div>
+      <section id="promotion-panel" class="panel promotion-panel">
+        <div class="panel-head"><div><h2>Promotion management</h2><p>Plan, preview and organize private drafts. Nothing here is published.</p></div><span class="status">Private</span></div>
+        <div class="promotion-toolbar">
+          <label>Search promotions<input id="promotion-search" type="search" placeholder="Search title or description" autocomplete="off"></label>
+          <label>Category<select id="promotion-category"><option value="">All categories</option><option value="sweepstakes">Sweepstakes</option><option value="scratch">Scratch &amp; Win</option><option value="jackpots">Jackpots</option><option value="casino">Casino promotions</option></select></label>
+          <label>Status<select id="promotion-status"><option value="">All statuses</option><option value="draft">Draft</option><option value="archived">Archived</option></select></label>
+        </div>
         <div id="promotion-empty" class="table-empty"><strong>No promotions yet</strong>Create your first draft using the button above.</div>
-        <div id="promotion-table" class="table-scroll" hidden><table><thead><tr><th>Promotion</th><th>Category</th><th>Status</th><th>Action</th></tr></thead><tbody id="promotion-body"></tbody></table></div>
-        <p class="fine" id="list-note" hidden>Showing up to 100 most recent promotions.</p>
+        <div id="promotion-table" class="table-scroll" hidden><table><thead><tr><th>Promotion</th><th>Category</th><th>Planned dates</th><th>Status</th><th>Actions</th></tr></thead><tbody id="promotion-body"></tbody></table></div>
+        <p class="fine" id="list-note" hidden>Search and filters cover the 100 most recent promotions.</p>
       </section>
       <section class="panel"><div class="panel-head"><div><h2>Real prize claims</h2><p>Production claim totals (not enabled).</p></div></div>
         <div class="counter-row"><span>Pending</span><strong id="claims-pending">—</strong></div>
@@ -198,9 +230,30 @@ td:first-child{width:40%;font-weight:700}
           <label>Official rules URL (optional)<input id="draft-rules" type="url" maxlength="1000" placeholder="https://…"></label>
         </div>
         <label>Description<textarea id="draft-description" maxlength="3000" placeholder="Describe the planned promotion and rules."></textarea></label>
-        <div class="form-actions"><button id="cancel-draft" class="btn secondary" type="button">Cancel</button><button id="save-draft" class="btn" type="submit">Save private draft</button></div>
+        <div class="form-row">
+          <label>Planned start date (optional)<input id="draft-start" type="date" min="2000-01-01" max="2200-12-31"></label>
+          <label>Planned end date (optional)<input id="draft-end" type="date" min="2000-01-01" max="2200-12-31"></label>
+        </div>
+        <p class="fine">Dates are for planning only and will never open or close a promotion automatically.</p>
+        <fieldset class="prize-plan"><legend>Planned prizes (optional)</legend>
+          <div class="panel-head"><div><p>Describe up to 10 planned prize types and quantities. These are internal notes only; no prize or code is issued.</p></div><button class="btn secondary small" id="add-prize" type="button">+ Add prize</button></div>
+          <div id="prize-rows"></div><p class="fine" id="prize-empty">No planned prizes yet.</p>
+        </fieldset>
+        <div class="form-actions promo-actions"><button id="preview-draft" class="btn secondary" type="button">Preview draft</button><button id="cancel-draft" class="btn secondary" type="button">Cancel</button><button id="save-draft" class="btn" type="submit">Save private draft</button></div>
       </form>
       <div id="draft-notice" class="notice" role="status" aria-live="polite" hidden></div>
+    </section>
+    <section id="promotion-preview" class="panel preview-panel" hidden>
+      <div class="panel-head"><div><h2>Private listing preview</h2><p>Review the proposed title, category, dates and prizes. This is not a public listing.</p></div><button id="close-preview" class="btn secondary small" type="button">Close preview</button></div>
+      <article class="preview-card">
+        <span class="pill">Private preview · not published</span>
+        <h3 id="preview-title" tabindex="-1"></h3>
+        <p class="preview-meta" id="preview-meta"></p>
+        <p id="preview-description"></p>
+        <h4>Planned prizes</h4><ul id="preview-prizes"></ul>
+        <p class="fine" id="preview-rules"></p>
+        <div class="note">Planning only. Dates and prize quantities are not an offer, an authorization or a live prize inventory.</div>
+      </article>
     </section>
     <section id="test-panel" class="panel test-panel">
       <div class="panel-head"><div><h2>Test code management</h2><p>Generate or import dummy codes for private promotion drafts.</p></div><span class="status">Test only</span></div>
@@ -292,6 +345,7 @@ const $=id=>document.getElementById(id);
 let apiKey="",accessToken="",factorId="",enrollmentPending=false,activeDraftId=null,promotions=[],generation=0,lastActivity=0,deadline=0;
 let testReady=false,testBusy=false,testSequence=0;
 let claimReady=false,claimBusy=false,claimSequence=0;
+let prizeRows=[],planBusy=false;
 const categoryLabels={sweepstakes:"Sweepstakes",scratch:"Scratch & Win",jackpots:"Jackpots",casino:"Casino promotions"};
 const views=["signin-view","mfa-view","dashboard-view"];
 function showView(id){views.forEach(name=>$(name).hidden=name!==id);$("logout").hidden=id==="signin-view";}
@@ -317,6 +371,10 @@ function failMessage(){return "The request could not be completed. Check your co
 function resetSecrets(){
   accessToken="";factorId="";enrollmentPending=false;activeDraftId=null;promotions=[];lastActivity=0;deadline=0;
   resetTestCodes();resetTestClaims();refreshKeyField();
+  planBusy=false;clearPlanEditor();clearPreview();
+  $("promotion-search").value="";$("promotion-category").value="";$("promotion-status").value="";
+  $("promotion-empty").textContent="No promotions loaded.";
+  for(const id of ["new-draft","add-prize","preview-draft","cancel-draft","draft-title","draft-category","draft-description","draft-rules","draft-start","draft-end"])$(id).disabled=false;
   $("password").value="";$("otp").value="";$("setup-key").textContent="";$("setup-key-box").hidden=true;
   $("mfa-form").hidden=true;$("enroll-box").hidden=true;$("enroll-button").hidden=false;
   $("promotion-body").replaceChildren();$("promotion-table").hidden=true;$("promotion-empty").hidden=false;$("list-note").hidden=true;
@@ -428,7 +486,7 @@ function renderDashboard(data){
   if(!data||typeof data.counts!=="object"||!Array.isArray(data.promotions))throw new Error("Invalid dashboard response");
   const c=data.counts;
   $("total-promotions").textContent=numberOrDash(c.promotions);
-  $("draft-count").textContent="Drafts: "+numberOrDash(c.drafts);
+  $("draft-count").textContent="Drafts: "+numberOrDash(c.drafts)+" · Archived: "+numberOrDash(c.archived);
   $("total-codes").textContent=numberOrDash(c.codes);
   $("pending-claims").textContent=numberOrDash(c.pending);
   $("approved-claims").textContent=numberOrDash(c.approved);
@@ -436,21 +494,40 @@ function renderDashboard(data){
   $("claims-approved").textContent=numberOrDash(c.approved);
   $("claims-rejected").textContent=numberOrDash(c.rejected);
   promotions=data.promotions.slice(0,100).filter(p=>p&&UUID_PATTERN.test(p.id));
-  $("promotion-body").replaceChildren();
-  for(const p of promotions){
-    const row=document.createElement("tr");
-    for(const text of [p.title,categoryLabels[p.category]||p.category]){
-      const cell=document.createElement("td");cell.textContent=String(text??"");row.appendChild(cell);
-    }
-    const statusCell=document.createElement("td");const status=document.createElement("span");status.className="pill";status.textContent=String(p.status??"");statusCell.appendChild(status);row.appendChild(statusCell);
-    const action=document.createElement("td");
-    if(p.status==="draft"){const edit=document.createElement("button");edit.className="btn secondary small";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>openDraft(p));action.appendChild(edit);}
-    else action.textContent="Read only";
-    row.appendChild(action);$("promotion-body").appendChild(row);
-  }
-  $("promotion-empty").hidden=promotions.length>0;$("promotion-table").hidden=promotions.length===0;$("list-note").hidden=promotions.length<100;
+  renderPromotionList();
   syncPromotionChoices();
 }
+function dateLabel(value){return typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)?value:"Not set";}
+function makeButton(text,handler){
+  const button=document.createElement("button");button.className="btn secondary small";button.type="button";button.textContent=text;button.addEventListener("click",handler);return button;
+}
+function renderPromotionList(){
+  const search=$("promotion-search").value.trim().toLowerCase(),category=$("promotion-category").value,statusFilter=$("promotion-status").value;
+  const items=promotions.filter(p=>(!search||(String(p.title??"")+" "+String(p.description??"")).toLowerCase().includes(search))&&(!category||p.category===category)&&(!statusFilter||p.status===statusFilter));
+  $("promotion-body").replaceChildren();
+  for(const p of items){
+    const row=document.createElement("tr");
+    testCell(row,p.title,Array.isArray(p.prizes)&&p.prizes.length?p.prizes.length+" planned prize type"+(p.prizes.length===1?"":"s"):"");
+    testCell(row,categoryLabels[p.category]||p.category);
+    testCell(row,p.starts_on||p.ends_on?dateLabel(p.starts_on)+" – "+dateLabel(p.ends_on):"Not set");
+    const statusCell=testCell(row,""),status=document.createElement("span");
+    status.className="pill "+(p.status==="archived"?"archived":"");status.textContent=String(p.status??"");statusCell.appendChild(status);
+    const action=testCell(row,""),buttons=document.createElement("div");buttons.className="promo-actions";
+    buttons.appendChild(makeButton("Preview",()=>showPromotionPreview(p)));
+    if(p.status==="draft"){
+      const edit=makeButton("Edit",()=>openDraft(p));edit.disabled=planBusy;buttons.appendChild(edit);
+      const archive=makeButton("Archive",()=>changeArchive(p,true));archive.disabled=planBusy;buttons.appendChild(archive);
+    }else if(p.status==="archived"){
+      const restore=makeButton("Restore",()=>changeArchive(p,false));restore.disabled=planBusy;buttons.appendChild(restore);
+    }
+    action.appendChild(buttons);
+    $("promotion-body").appendChild(row);
+  }
+  $("promotion-empty").hidden=items.length>0;$("promotion-empty").textContent=promotions.length?"No promotions match your filters.":"No promotions yet. Create a private draft above.";
+  $("promotion-table").hidden=items.length===0;
+  $("list-note").hidden=promotions.length<100;
+}
+for(const id of ["promotion-search","promotion-category","promotion-status"])$(id).addEventListener(id==="promotion-search"?"input":"change",renderPromotionList);
 async function refreshDashboard(version){
   const data=await rpc("sj_admin_dashboard");
   if(version!==generation)return false;
@@ -460,33 +537,124 @@ $("refresh").addEventListener("click",()=>withButton("refresh",async version=>{
   notice("dashboard-notice");
   try{if(await refreshDashboard(version)){notice("dashboard-notice","Dashboard refreshed.");await refreshTestCodes(version);if(version===generation)await refreshTestClaims(version);}}catch(e){if(version!==generation)return;if(e.status===401||e.status===403){await logout("Your session is no longer authorized. Sign in again.");}else notice("dashboard-notice",failMessage(),true);}
 }));
+function clearPreview(){
+  $("promotion-preview").hidden=true;
+  for(const id of ["preview-title","preview-meta","preview-description","preview-rules"])$(id).textContent="";
+  $("preview-prizes").replaceChildren();
+}
+function showPromotionPreview(p){
+  $("preview-title").textContent=String(p.title||"Untitled promotion");
+  $("preview-meta").textContent=(categoryLabels[p.category]||"Category not set")+" · "+dateLabel(p.starts_on)+" – "+dateLabel(p.ends_on);
+  $("preview-description").textContent=String(p.description||"No description yet.");
+  $("preview-rules").textContent=p.official_rules_url?"Planned rules URL: "+String(p.official_rules_url):"Official rules are not yet specified.";
+  $("preview-prizes").replaceChildren();
+  const items=Array.isArray(p.prizes)?p.prizes:[];
+  for(const entry of (items.length?items:[{label:"No planned prizes yet",quantity:null}])){
+    const li=document.createElement("li");li.textContent=(entry.quantity===null?"":String(entry.quantity)+" × ")+String(entry.label);$("preview-prizes").appendChild(li);
+  }
+  $("promotion-preview").hidden=false;$("preview-title").focus();
+}
+$("close-preview").addEventListener("click",clearPreview);
+function resetPrizes(items=[]){
+  prizeRows=[];$("prize-rows").replaceChildren();
+  for(const item of items.slice(0,10))addPrize(item);
+  updatePrizeControls();
+}
+function updatePrizeControls(){
+  $("prize-empty").hidden=prizeRows.length>0;
+  $("add-prize").disabled=planBusy||prizeRows.length>=10;
+  for(const r of prizeRows){r.label.disabled=planBusy;r.qty.disabled=planBusy;r.remove.disabled=planBusy;}
+}
+function addPrize(item={}){
+  if(planBusy||prizeRows.length>=10)return;
+  const row=document.createElement("div");row.className="prize-row";
+  const label=document.createElement("input");label.type="text";label.maxLength=160;label.placeholder="e.g. Sample reward";label.value=String(item.label??"");
+  const qty=document.createElement("input");qty.type="number";qty.min="1";qty.max="100000";qty.step="1";qty.value=String(item.quantity??1);
+  const labelWrap=document.createElement("label");labelWrap.textContent="Prize description";labelWrap.appendChild(label);
+  const qtyWrap=document.createElement("label");qtyWrap.textContent="Quantity";qtyWrap.appendChild(qty);
+  const remove=makeButton("Remove",()=>{if(planBusy)return;prizeRows=prizeRows.filter(r=>r.row!==row);row.remove();updatePrizeControls()});
+  row.appendChild(labelWrap);row.appendChild(qtyWrap);row.appendChild(remove);$("prize-rows").appendChild(row);
+  prizeRows.push({row,label,qty,remove});updatePrizeControls();
+}
+$("add-prize").addEventListener("click",()=>addPrize());
+function validPlanDate(value){
+  if(!value)return true;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value)||value<"2000-01-01"||value>"2200-12-31")return false;
+  const d=new Date(value+"T00:00:00Z");return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===value;
+}
+function readDraft(){
+  const p_title=$("draft-title").value.trim(),p_category=$("draft-category").value,p_description=$("draft-description").value.trim(),p_rules_url=$("draft-rules").value.trim(),p_id=activeDraftId;
+  const p_starts_on=$("draft-start").value||null,p_ends_on=$("draft-end").value||null;
+  const p_prizes=prizeRows.map(r=>({label:r.label.value.trim(),quantity:Number(r.qty.value)}));
+  if(p_title.length<3||p_title.length>150||!Object.hasOwn(categoryLabels,p_category)||p_description.length>3000||p_rules_url.length>1000||(p_rules_url&&!/^https:\/\/[^\s]+$/.test(p_rules_url)))return {error:"Enter a title of at least 3 characters, choose a category, and use an HTTPS rules URL if provided."};
+  if(!validPlanDate(p_starts_on)||!validPlanDate(p_ends_on)||(p_starts_on&&p_ends_on&&p_ends_on<p_starts_on))return {error:"Enter valid planned dates; the end date cannot be before the start date."};
+  if(p_prizes.some(p=>!p.label||p.label.length>160||!Number.isInteger(p.quantity)||p.quantity<1||p.quantity>100000))return {error:"Give each planned prize a description and a whole-number quantity from 1 to 100000."};
+  return {p_id,p_title,p_category,p_description,p_rules_url,p_starts_on,p_ends_on,p_prizes};
+}
+function clearPlanEditor(){
+  activeDraftId=null;$("draft-form").reset();
+  for(const id of ["draft-title","draft-category","draft-description","draft-rules","draft-start","draft-end"])$(id).value="";
+  resetPrizes();notice("draft-notice");$("draft-editor").hidden=true;
+}
 function openDraft(p=null){
-  activeDraftId=p?.id??null;$("draft-heading").textContent=p?"Edit promotion draft":"New promotion draft";
+  if(planBusy||p&&p.status!=="draft")return;
+  clearPreview();activeDraftId=p?.id??null;$("draft-heading").textContent=p?"Edit promotion draft":"New promotion draft";
   $("draft-title").value=p?.title??"";$("draft-category").value=p?.category??"";$("draft-description").value=p?.description??"";$("draft-rules").value=p?.official_rules_url??"";
+  $("draft-start").value=p?.starts_on??"";$("draft-end").value=p?.ends_on??"";
+  resetPrizes(Array.isArray(p?.prizes)?p.prizes:[]);
   notice("draft-notice");$("draft-editor").hidden=false;$("draft-title").focus();
 }
-function closeDraft(){activeDraftId=null;$("draft-form").reset();notice("draft-notice");$("draft-editor").hidden=true;}
+function closeDraft(){if(!planBusy){clearPlanEditor();clearPreview();}}
 $("new-draft").addEventListener("click",()=>openDraft());
 $("cancel-draft").addEventListener("click",closeDraft);
-$("draft-form").addEventListener("submit",async event=>{
-  event.preventDefault();notice("draft-notice");
-  const p_title=$("draft-title").value.trim(),p_category=$("draft-category").value,p_description=$("draft-description").value.trim(),p_rules_url=$("draft-rules").value.trim(),p_id=activeDraftId;
-  if(p_title.length<3||p_title.length>150||!Object.hasOwn(categoryLabels,p_category)||p_description.length>3000||p_rules_url.length>1000||(p_rules_url&&!/^https:\/\/[^\s]+$/.test(p_rules_url))){
-    notice("draft-notice","Enter a title of at least 3 characters, choose a category, and use an HTTPS rules URL if provided.",true);return;
-  }
-  await withButton("save-draft",async version=>{
-    try{
-      const saved=await rpc("sj_admin_save_draft",{p_id,p_title,p_category,p_description,p_rules_url});
-      if(version!==generation)return;
-      if(typeof saved!=="string"||!UUID_PATTERN.test(saved))throw new Error("Invalid save result");
-      closeDraft();
-      notice("dashboard-notice","Private draft saved. Nothing was published.");
-      try{await refreshDashboard(version);}catch{
-        if(version===generation)notice("dashboard-notice","Draft saved. Refresh the dashboard to load the updated list.");
-      }
-    }catch(e){if(version!==generation)return;if(e.status===401||e.status===403){await logout("Your session is no longer authorized. Sign in again.");}else notice("draft-notice","Could not save the draft. Check the details and try again.",true);}
-  });
+$("preview-draft").addEventListener("click",()=>{
+  const draft=readDraft();if(draft.error){notice("draft-notice",draft.error,true);return;}
+  notice("draft-notice");showPromotionPreview({title:draft.p_title,category:draft.p_category,description:draft.p_description,official_rules_url:draft.p_rules_url,starts_on:draft.p_starts_on,ends_on:draft.p_ends_on,prizes:draft.p_prizes});
 });
+function setPlanBusy(value){
+  planBusy=value;
+  for(const id of ["new-draft","save-draft","cancel-draft","preview-draft","draft-title","draft-category","draft-description","draft-rules","draft-start","draft-end"])$(id).disabled=value;
+  updatePrizeControls();renderPromotionList();
+}
+async function reloadPlanData(version){
+  try{
+    if(await refreshDashboard(version)){await refreshTestCodes(version);if(version===generation)await refreshTestClaims(version);}
+  }catch{if(version===generation)notice("dashboard-notice","Change saved. Refresh the dashboard to load the updated information.",true);}
+}
+$("draft-form").addEventListener("submit",async event=>{
+  event.preventDefault();if(planBusy)return;notice("draft-notice");
+  const draft=readDraft();if(draft.error){notice("draft-notice",draft.error,true);return;}
+  const version=generation;setPlanBusy(true);
+  try{
+    const saved=await rpc("sj_admin_save_promotion_plan",draft);
+    if(version!==generation)return;
+    if(typeof saved!=="string"||!UUID_PATTERN.test(saved))throw new Error("Invalid save result");
+    clearPlanEditor();clearPreview();
+    notice("dashboard-notice","Private promotion plan saved. Nothing was published.");
+    await reloadPlanData(version);
+  }catch(e){
+    if(version!==generation)return;
+    if(e.status===401||e.status===403)await logout("Your session is no longer authorized. Sign in again.");
+    else notice("draft-notice",e.status===404?"Install the V1.8 SQL update before saving.":"Could not confirm the save. Refresh before retrying and check the draft details.",true);
+  }finally{if(version===generation)setPlanBusy(false);}
+});
+async function changeArchive(p,archive){
+  if(planBusy||p.status!==(archive?"draft":"archived"))return;
+  if(!confirm(archive?"Archive this private draft? New test codes and claims will be blocked, and existing test history will be retained. You can restore it later.":"Restore this private draft? It will be available for internal testing again, not published."))return;
+  const version=generation;setPlanBusy(true);notice("dashboard-notice");
+  try{
+    const result=await rpc("sj_admin_set_promotion_archive",{p_id:p.id,p_archive:archive});
+    if(version!==generation)return;
+    if(result!==archive)throw new Error("Invalid archive result");
+    if(activeDraftId===p.id)clearPlanEditor();
+    clearPreview();notice("dashboard-notice",archive?"Draft archived. Test history retained.":"Draft restored to private planning.");
+    await reloadPlanData(version);
+  }catch(e){
+    if(version!==generation)return;
+    if(e.status===401||e.status===403)await logout("Your session is no longer authorized. Sign in again.");
+    else notice("dashboard-notice","Could not confirm the change. Refresh before trying again.",true);
+  }finally{if(version===generation)setPlanBusy(false);}
+}
 function syncPromotionChoices(){
   const select=$("test-promotion"), previous=select.value;
   select.replaceChildren(new Option("Choose a draft",""));
@@ -636,7 +804,7 @@ $("test-check-form").addEventListener("submit",event=>{
   testTask(async version=>{
     const data=await rpc("sj_admin_check_test_code",{p_code});
     if(version!==generation)return;
-    const labels={ready:"Recognized for internal testing only.",revoked:"This dummy code was revoked.",expired:"This dummy code expired.",inactive:"The promotion is no longer a draft.",not_found:"No matching dummy code was found."};
+    const labels={ready:"Recognized for internal testing only.",revoked:"This dummy code was revoked.",expired:"This dummy code expired.",inactive:"The private promotion is archived or no longer a draft.",not_found:"No matching dummy code was found."};
     if(!data||!Object.hasOwn(labels,data.status))throw new Error("Unexpected check result");
     const detail=data.status==="ready"?"\n"+String(data.promotion_title??"")+" · "+String(data.prize_label??"")+"\nExpires "+testDate(data.expires_at):"";
     notice("test-check-result",labels[data.status]+detail,data.status!=="ready");
