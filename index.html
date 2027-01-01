@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1915">
-<meta name="description" content="Sweepstake Jackpot — discover upcoming sweepstakes, scratch-and-win and jackpot promotions.">
+<meta name="description" content="Sweepstake Jackpot — explore planned sweepstakes, promotion categories, prize claim information and business partnership opportunities. No promotions are open at this time.">
 <meta name="application-name" content="Sweepstake Jackpot">
 <title>Sweepstake Jackpot | Discover. Explore. Celebrate.</title>
 <style>
@@ -222,27 +222,14 @@ footer{border-top:1px solid #c7ad6833;background:#060d0a;color:var(--muted);padd
 }
 
 
-/* Version 1.6: public preview, contact information and local-only demonstration. */
+/* Version 2.3: public market launch information and partnership enquiries. */
 .skip-link{position:absolute;left:12px;top:12px;z-index:50;padding:12px 16px;color:#17170e;background:var(--gold-light);border-radius:8px;transform:translateY(-200%)}
 .skip-link:focus{transform:none}
 .nav .mobile-help{display:none}
-.preview-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:27px;border:1px solid #c4a45c40;border-radius:15px;background:#091710b8}
-.preview-card h3{font-size:23px;margin:0 0 10px}
-.preview-card p{margin:0 0 20px;color:var(--muted);font-size:15px}
-.preview-card .btn{align-self:stretch}
-.demo-fieldset{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.demo-fieldset input{color:var(--ink);font-size:16px;min-height:48px}
-.demo-fieldset input[readonly]{color:#bdcfc2;background:#17261e}
-.demo-fieldset input:not([readonly]){border-color:#968456;background:#0c1912}
-.demo-notice{border:1px solid #bfa05b66;border-radius:10px;background:#c9a74e13;color:#f2d99a;font-size:13px;padding:12px 14px;margin:16px 0}
-.demo-actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
-.demo-actions .btn{margin:0;flex:1 1 140px;min-height:48px}
-.demo-actions .btn.primary{background:linear-gradient(135deg,#fff0b6,#edc66a 48%,#cb9941);border-color:#e5bd61;color:#1a160c}
-.demo-actions .btn.secondary{color:var(--gold-light);background:#183125;border-color:#a89158}
-.demo-result{margin-top:16px;padding:15px;border-radius:10px;border:1px solid #82ca9b66;background:#163427;color:#c8f5db;font-size:14px}
-.demo-result.error{background:#39201b;border-color:#b67563;color:#ffccc0}
-.demo-result strong{display:block;font-size:16px;margin-bottom:4px}
-.demo-result p{margin:0}
+.claim-info-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:27px;border:1px solid #c4a45c40;border-radius:15px;background:#091710b8}
+.claim-info-card h3{font-size:23px;margin:0 0 10px}
+.claim-info-card p{margin:0 0 20px;color:var(--muted);font-size:15px}
+.claim-info-card .btn{align-self:stretch}
 .contact-address{display:inline-block;color:var(--gold-light);font-size:clamp(14px,2vw,18px);font-weight:700;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px;margin:13px 0 0}
 .legal-content{max-width:880px}
 .legal-content .information-panel{margin-top:16px}
@@ -252,19 +239,64 @@ footer{border-top:1px solid #c7ad6833;background:#060d0a;color:var(--muted);padd
 .footer-contact a{color:var(--gold-light);overflow-wrap:anywhere}
 .footer-contact a:hover{text-decoration:underline}
 @media(max-width:1020px){.nav .mobile-help{display:block}.nav.open{max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow:auto;overscroll-behavior:contain}}
-@media(max-width:820px){.claim-page-grid .claim-full{order:-1}.demo-fieldset{grid-template-columns:1fr}.preview-card{padding:22px}.footer-nav a{padding:5px 0}.category-strip a{min-height:44px}.menu-toggle{min-height:44px}}
-@media(max-width:400px){.claim-full,.claim-guide,.support-box{padding:18px}.demo-actions .btn{flex-basis:100%}.brand{gap:8px}.brand-name{letter-spacing:.5px}.brand-name span{letter-spacing:2px}}
+@media(max-width:820px){.claim-page-grid .claim-full{order:-1}.claim-info-card{padding:22px}.footer-nav a{padding:5px 0}.category-strip a{min-height:44px}.menu-toggle{min-height:44px}}
+@media(max-width:400px){.claim-full,.claim-guide,.support-box{padding:18px}.brand{gap:8px}.brand-name{letter-spacing:.5px}.brand-name span{letter-spacing:2px}}
+
+.market-status{display:flex;gap:14px;align-items:flex-start;padding:19px 22px;border:1px solid #c4a45c55;border-radius:13px;background:#14251c;margin:0 0 28px;color:#d7dfd4}
+.market-status .status-dot{margin-top:8px;box-shadow:0 0 12px #eac56d50}
+.market-status strong{display:block;color:#f2d99a;margin-bottom:3px;font-size:15px}
+.market-status p{margin:0;color:#bac9bd;font-size:14px}
+.market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.market-grid .promo-art{height:220px}
+.market-grid .promo:nth-child(4) .promo-art{background-image:var(--casino-art);background-size:cover;background-position:center}
+.market-grid .promo .promo-body .detail-button{margin-top:auto}
+.market-grid .promo-body{padding:25px}
+.partner-home{padding-bottom:65px}
+.partner-banner{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;background:radial-gradient(ellipse at top left,#234534,#102019 70%);border:1px solid #c4a45c60;border-radius:22px;padding:36px 40px}
+.partner-banner h2{margin:10px 0 14px}
+.partner-banner p{color:#c0cfc3;max-width:650px;margin:0 0 21px}
+.partner-options{display:grid;gap:11px}
+.partner-option{padding:14px 16px;border:1px solid #ad92554a;border-radius:11px;background:#102019b8}
+.partner-option strong{display:block;color:#f0d89d;font-size:15px}
+.partner-option span{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.partner-hero{padding:43px 40px;background:radial-gradient(ellipse at 80% 0,#254e38,#102019 75%);border:1px solid #c4a45c55;border-radius:23px;margin-bottom:34px}
+.partner-hero h1{font-size:clamp(40px,5vw,65px);font-weight:900;line-height:1.04;letter-spacing:-2px;margin:15px 0 17px;max-width:775px}
+.partner-hero p{font-size:18px;color:#c3d0c4;max-width:750px;margin:0 0 22px}
+.partner-hero .actions{margin-top:21px}
+.partner-card{display:flex;flex-direction:column;min-height:220px}
+.partner-card .detail-button{margin-top:18px}
+.partner-contact{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:34px}
+.partner-contact .support-box{min-width:0}
+.partner-contact ul{color:var(--muted);padding-left:20px;margin:13px 0 0;font-size:15px;line-height:1.8}
+.claim-closed{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.claim-closed h2{font-size:clamp(26px,3vw,35px);margin:14px 0 10px}
+.claim-closed p{font-size:15px;color:var(--muted);margin:0 0 19px}
+.claim-closed .actions{margin-top:4px}
+.launch-note{font-size:13px;color:#c5cfc5;margin:15px 0 0}
+@media(max-width:1160px) and (min-width:1021px){
+ .navbar{gap:15px}.nav{gap:14px;font-size:13px}
+}
+@media(max-width:820px){
+ .market-grid,.partner-banner,.partner-contact{grid-template-columns:1fr}
+ .market-grid .promo-art{height:clamp(195px,48vw,310px)}
+ .partner-banner,.partner-hero{padding:25px}
+ .partner-hero h1{font-size:clamp(38px,9vw,56px);letter-spacing:-1.5px}
+ .partner-hero p{font-size:16px}
+ .partner-home{padding-bottom:44px}
+ .market-status{padding:15px 16px}
+ .partner-card{min-height:0}
+}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<div class="topbar">Website preview — promotions and prize claims are not open yet</div>
+<div class="topbar">Promotions are coming soon — entries and prize claims are not open</div>
 <header class="site-header">
   <div class="wrap navbar">
     <a class="brand" href="#/home" aria-label="Sweepstake Jackpot home"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">SWEEPSTAKE<span>JACKPOT</span></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span> Menu</button>
     <nav class="nav" id="main-nav" aria-label="Main navigation">
-      <a href="#/home">Home</a><a href="#/sweepstakes">Sweepstakes</a><a href="#/scratch">Scratch &amp; Win</a><a href="#/jackpots">Jackpots</a><a href="#/casino">Casino Promotions</a><a href="#/how-it-works" class="mobile-help">How It Works</a><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/claim" class="mobile-claim">Prize Claims</a>
+      <a href="#/home">Home</a><a href="#/promotions">Promotions</a><a href="#/how-it-works">How It Works</a><a href="#/partners">Partners</a><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/claim" class="mobile-claim">Prize Claims</a>
     </nav>
     <a class="btn small header-claim" href="#/claim">Prize Claim Center <span aria-hidden="true">→</span></a>
   </div>
@@ -276,10 +308,10 @@ footer{border-top:1px solid #c7ad6833;background:#060d0a;color:var(--muted);padd
       <div class="hero-copy">
         <span class="eyebrow">Welcome to Sweepstake Jackpot</span>
         <h1>Dream big.<span>Discover more.</span></h1>
-        <p>Explore a new destination for sweepstakes, scratch-and-win experiences and exciting jackpot promotions.</p>
+        <p>Discover a destination for sweepstakes, scratch-and-win and jackpot promotions. Find participation details and official rules as opportunities become available.</p>
         <div class="actions">
-          <a class="btn" href="#featured">Explore Promotions <span aria-hidden="true">→</span></a>
-          <a class="btn secondary" href="#/claim">Prize Claim Center</a>
+          <a class="btn" href="#/promotions">Explore Promotions <span aria-hidden="true">→</span></a>
+          <a class="btn secondary" href="#/how-it-works">How to Participate</a>
         </div>
       </div>
       <div class="hero-visual">
@@ -297,8 +329,8 @@ footer{border-top:1px solid #c7ad6833;background:#060d0a;color:var(--muted);padd
   </div>
   <section id="featured" class="wrap section">
     <div class="section-head">
-      <div><span class="eyebrow">Explore</span><h2>Featured <span class="gold">promotions</span></h2></div>
-      <p>Take a look at what's planned for our upcoming launch. Official rules will be published when promotions open.</p>
+      <div><span class="eyebrow">Explore</span><h2>Explore <span class="gold">promotion types</span></h2></div>
+      <p>Discover the planned categories. No promotions are currently open; official rules will be available before entries begin.</p>
     </div>
     <div class="cards">
       <article class="promo">
@@ -337,18 +369,38 @@ footer{border-top:1px solid #c7ad6833;background:#060d0a;color:var(--muted);padd
   </section>
   <section class="wrap claim-area" id="claim">
     <div class="claim-shell">
-      <div class="claim-copy"><span class="eyebrow">Prize claim center</span><h2>Have a <span class="gold">winning code?</span></h2><p>Our secure claim center is under development. When it opens, eligible winners will be able to submit their winning codes for verification.</p><div class="claim-status">Prize claims are not open yet</div><a class="detail-button claim-link" href="#/claim">View claim center <span aria-hidden="true">→</span></a></div>
+      <div class="claim-copy"><span class="eyebrow">Prize claim center</span><h2>Prize claim <span class="gold">information</span></h2><p>Learn how eligible winners will be able to submit a verified claim once an official promotion and the claim center open.</p><div class="claim-status">Prize claims are not open yet</div><a class="detail-button claim-link" href="#/claim">View claim center <span aria-hidden="true">→</span></a></div>
       <div class="preview-card">
-        <h3>Try the claim form</h3>
-        <p>See how the future winner claim form will work using a sample code and fictional details. It is a demonstration only.</p>
-        <a class="btn" href="#/claim">Try the claim demo <span aria-hidden="true">→</span></a>
+        <h3>Protect your winning information</h3>
+        <p>Only follow official instructions for a promotion you actually entered. Never send payment, passwords or account security details to claim a prize.</p>
+        <a class="btn" href="#/claim">View claim guidance <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
+  <section class="wrap partner-home">
+    <div class="partner-banner">
+      <div><span class="eyebrow">Business opportunities</span><h2>Let's build <span class="gold">together.</span></h2><p>We welcome enquiries from sponsors, promotion organizers, brands and media partners interested in future collaborations.</p><a class="btn" href="#/partners">Explore partnerships <span aria-hidden="true">→</span></a></div>
+      <div class="partner-options"><div class="partner-option"><strong>Prize sponsorship</strong><span>Discuss supporting a future promotion.</span></div><div class="partner-option"><strong>Promotional collaborations</strong><span>Explore co-branded and organizer partnerships.</span></div><div class="partner-option"><strong>Marketing partnerships</strong><span>Explore media and affiliate relationships.</span></div></div>
+    </div>
+  </section>
 </div>
+<section class="page-view" data-view="promotions" hidden>
+  <div class="wrap inner-page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span>Promotions</span></nav>
+    <div class="page-intro"><span class="eyebrow">Promotion directory</span><h1 tabindex="-1">Discover <span class="gold">promotions</span></h1><p>Choose a category to explore upcoming opportunities. Confirmed prize details, entry dates and eligibility information will accompany each promotion when available.</p></div>
+    <div class="market-status"><span class="status-dot" aria-hidden="true"></span><div><strong>No promotions currently open</strong><p>There are no active entries, draws or redeemable prizes. Check back for official listings.</p></div></div>
+    <div class="market-grid">
+      <article class="promo"><div class="promo-art" role="img" aria-label="Gold trophy and coins"></div><div class="promo-body"><span class="state">COMING SOON</span><h3>Sweepstakes</h3><p>Explore future sweepstakes draws and their official participation details.</p><a class="detail-button" href="#/sweepstakes">Explore Sweepstakes <span aria-hidden="true">→</span></a></div></article>
+      <article class="promo"><div class="promo-art" role="img" aria-label="Decorated scratch cards"></div><div class="promo-body"><span class="state">COMING SOON</span><h3>Scratch &amp; Win</h3><p>Find information about planned scratch-card promotions.</p><a class="detail-button" href="#/scratch">Explore Scratch &amp; Win <span aria-hidden="true">→</span></a></div></article>
+      <article class="promo"><div class="promo-art" role="img" aria-label="Lottery balls and coins"></div><div class="promo-body"><span class="state">COMING SOON</span><h3>Jackpot Promotions</h3><p>Browse anticipated jackpot-themed promotional listings when announced.</p><a class="detail-button" href="#/jackpots">Explore Jackpots <span aria-hidden="true">→</span></a></div></article>
+      <article class="promo"><div class="promo-art" role="img" aria-label="Casino-inspired cards and chips"></div><div class="promo-body"><span class="state">COMING SOON</span><h3>Casino-inspired Promotions</h3><p>Promotional information only; no real-money games or betting are available.</p><a class="detail-button" href="#/casino">Explore Casino Promotions <span aria-hidden="true">→</span></a></div></article>
+    </div>
+    <div class="information-panel"><h2>Planning to participate?</h2><p>Our intended markets are Canada and the United States. Each individual promotion will specify eligible locations, age requirements, prize details and official entry instructions before opening.</p><div class="actions"><a class="btn secondary" href="#/how-it-works">How to participate <span aria-hidden="true">→</span></a><a class="btn secondary" href="#/rules">Promotion rules</a></div></div>
+  </div>
+</section>
 <section class="page-view" data-view="sweepstakes" hidden>
   <div class="wrap inner-page">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span>Sweepstakes</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><a href="#/promotions">Promotions</a><span aria-hidden="true">/</span><span>Sweepstakes</span></nav>
     <div class="page-hero">
       <div class="page-hero-copy">
         <span class="eyebrow">Explore promotions</span>
@@ -368,7 +420,7 @@ footer{border-top:1px solid #c7ad6833;background:#060d0a;color:var(--muted);padd
 </section>
 <section class="page-view" data-view="scratch" hidden>
   <div class="wrap inner-page">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span>Scratch & Win</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><a href="#/promotions">Promotions</a><span aria-hidden="true">/</span><span>Scratch & Win</span></nav>
     <div class="page-hero">
       <div class="page-hero-copy">
         <span class="eyebrow">Explore promotions</span>
@@ -388,7 +440,7 @@ footer{border-top:1px solid #c7ad6833;background:#060d0a;color:var(--muted);padd
 </section>
 <section class="page-view" data-view="jackpots" hidden>
   <div class="wrap inner-page">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span>Jackpots</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><a href="#/promotions">Promotions</a><span aria-hidden="true">/</span><span>Jackpots</span></nav>
     <div class="page-hero">
       <div class="page-hero-copy">
         <span class="eyebrow">Explore promotions</span>
@@ -408,7 +460,7 @@ footer{border-top:1px solid #c7ad6833;background:#060d0a;color:var(--muted);padd
 </section>
 <section class="page-view" data-view="casino" hidden>
   <div class="wrap inner-page">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span>Casino Promotions</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><a href="#/promotions">Promotions</a><span aria-hidden="true">/</span><span>Casino Promotions</span></nav>
     <div class="page-hero">
       <div class="page-hero-copy">
         <span class="eyebrow">Explore promotions</span>
@@ -429,64 +481,69 @@ footer{border-top:1px solid #c7ad6833;background:#060d0a;color:var(--muted);padd
 <section class="page-view" data-view="how-it-works" hidden>
   <div class="wrap inner-page">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span>How It Works</span></nav>
-    <div class="page-intro"><span class="eyebrow">How it works</span><h1 tabindex="-1">From discovering <span class="gold">to claiming</span></h1><p>Here is the intended process once approved promotions and the claim center are available.</p></div>
+    <div class="page-intro"><span class="eyebrow">How it works</span><h1 tabindex="-1">From discovering <span class="gold">to claiming</span></h1><p>When an official promotion opens, this is how eligible participants will be able to take part. Registration and entries are currently closed.</p></div>
     <div class="info-grid full-info">
       <article class="page-info-card"><span class="step-num">1</span><h3>Find a promotion</h3><p>Browse the available categories and review the information provided by the organizer.</p></article>
       <article class="page-info-card"><span class="step-num">2</span><h3>Review the rules</h3><p>Verify dates, eligibility, location requirements and the official entry process.</p></article>
       <article class="page-info-card"><span class="step-num">3</span><h3>Claim if eligible</h3><p>If the organizer confirms your winning code and claim eligibility, follow its official verification process.</p></article>
     </div>
-    <div class="information-panel"><h2>Before you participate</h2><p>No promotions are currently open. Read each set of official rules before entering, and verify the source of any prize message. Never pay a fee or disclose account security details to claim a prize through this website.</p><a class="btn secondary" href="#/claim">Explore the claim center <span aria-hidden="true">→</span></a></div>
+    <div class="information-panel"><h2>Before you participate</h2><p>No promotions are currently open. Read each set of official rules before entering, and verify the source of any prize message. Never pay a fee or disclose account security details to claim a prize through this website.</p><a class="btn secondary" href="#/claim">View claim information <span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 <section class="page-view" data-view="claim" hidden>
   <div class="wrap inner-page">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span>Prize Claim Center</span></nav>
-    <div class="page-intro"><span class="eyebrow">Prize claim center</span><h1 tabindex="-1">Prize <span class="gold">claim center</span></h1><p>Explore a demonstration of our planned winner claim process. No actual prize claims are accepted.</p><div class="page-status"><span class="status-dot"></span> Claims are not open yet</div></div>
+    <div class="page-intro"><span class="eyebrow">Prize claim center</span><h1 tabindex="-1">Prize <span class="gold">claim center</span></h1><p>Find information about the planned claim process and how to protect yourself. No prize claims are currently accepted.</p><div class="page-status"><span class="status-dot"></span> Claims are not open yet</div></div>
     <div class="claim-page-grid">
       <div class="claim-guide">
         <h2>What to expect</h2><div class="claim-step"><span class="step-num">1</span><div><h3>Prepare your winning code</h3><p>Only use a code received through an official, eligible promotion.</p></div></div>
-        <div class="claim-step"><span class="step-num">2</span><div><h3>Submit for verification</h3><p>The planned secure form will request your name, email, promotion and winning code.</p></div></div>
+        <div class="claim-step"><span class="step-num">2</span><div><h3>Submit for verification</h3><p>When claim submissions open, follow only the official verification instructions for that promotion.</p></div></div>
         <div class="claim-step"><span class="step-num">3</span><div><h3>Await a decision</h3><p>A submission will not guarantee a prize. Eligible claims must be reviewed against the official rules.</p></div></div>
         <div class="safety-note"><strong>Protect your information.</strong><p>Never send a password, bank details, account security code or payment for a prize claim. No claim fees are requested here.</p></div>
       </div>
-      <div class="form-preview claim-full">
-        <h2>Winner claim demonstration</h2>
-        <p class="note">Try a fictional claim. No data is submitted, saved or emailed.</p>
-        <div class="demo-notice" id="demo-instructions"><strong>Demo only.</strong> Use the sample code provided. Do not type a real winning code or personal information.</div>
-        <fieldset class="demo-fieldset" aria-label="Fictional claim demonstration">
-          <label>Sample full name<input type="text" value="Test Winner" readonly autocomplete="off"></label>
-          <label>Sample email address<input type="email" value="winner@example.test" readonly autocomplete="off"></label>
-          <label class="wide">Sample promotion<input type="text" value="Demo Scratch &amp; Win (no cash value)" readonly></label>
-          <label class="wide">Demo code<input id="demo-code" type="text" placeholder="Use the sample code below" maxlength="40" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="demo-instructions"></label>
-          <div class="demo-actions">
-            <button type="button" id="demo-fill" class="btn secondary" disabled>Use sample code</button>
-            <button type="button" id="demo-submit" class="btn primary" disabled>Simulate claim</button>
-          </div>
-        </fieldset>
-        <div id="demo-result" class="demo-result" role="status" aria-live="polite" hidden><strong id="demo-result-title"></strong><p id="demo-result-text"></p></div>
-        <noscript><p class="demo-notice">Enable JavaScript to try this local demonstration.</p></noscript>
-        <p class="form-footnote">This demo runs only in your browser and does not connect to a claim database. No real prizes can be redeemed. Read the <a class="inline-link" href="#/privacy">preview privacy notice</a>.</p>
+      <div class="claim-full claim-closed">
+        <span class="page-status"><span class="status-dot" aria-hidden="true"></span> Claims closed</span>
+        <h2>Claim submissions are not available</h2>
+        <p>There are no active promotions or redeemable winning codes on this website. A claim form will become available only when an eligible official promotion supports it.</p>
+        <p>Do not email winning codes or send sensitive information. For general questions, use our support address.</p>
+        <div class="actions"><a class="btn" href="#/promotions">View promotion status <span aria-hidden="true">→</span></a><a class="btn secondary" href="#/contact">Contact support</a></div>
       </div>
     </div>
     <section class="faq-section"><h2>Claim questions</h2>
-      <details><summary>Can I submit my winning code now?</summary><p>No. Only the fictional demo is available. Real codes and claim submissions are not accepted.</p></details>
+      <details><summary>Can I submit my winning code now?</summary><p>No. Claim submissions are closed. There are no redeemable codes on this website at this time.</p></details>
       <details><summary>Does a winning code guarantee a prize?</summary><p>No. Claims will need to be checked against the relevant official promotion rules and verified by the organizer.</p></details>
       <details><summary>Should I pay to claim a prize here?</summary><p>No. This site does not request payment or account credentials to claim a prize.</p></details>
     </section>
+  </div>
+</section>
+<section class="page-view" data-view="partners" hidden>
+  <div class="wrap inner-page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span>Partnerships</span></nav>
+    <div class="partner-hero"><span class="eyebrow">Partnerships</span><h1 tabindex="-1">Partner with <span class="gold">Sweepstake Jackpot.</span></h1><p>Interested in a future prize sponsorship, promotional collaboration or marketing partnership? Let's explore how we can work together.</p><div class="actions"><a class="btn" href="mailto:info@sweepstakejackpot.org?subject=Sweepstake%20Jackpot%20%E2%80%94%20Partnership%20enquiry&amp;body=Hello%20Sweepstake%20Jackpot%2C%0A%0AI%20would%20like%20to%20discuss%20a%20possible%20partnership.%0A%0ABusiness%20name%3A%0AWebsite%3A%0AType%20of%20partnership%3A%0AProposed%20promotion%20or%20collaboration%3A%0A%0AThank%20you.">Send a partnership enquiry <span aria-hidden="true">→</span></a><a class="btn secondary" href="#/contact">Contact information</a></div><p class="launch-note">Partnership enquiries are welcome. No active promotions or confirmed sponsors are advertised here.</p></div>
+    <div class="section-head"><div><h2>Ways to <span class="gold">collaborate</span></h2></div><p>Proposed opportunities for discussion. Each collaboration is subject to mutual agreement and review.</p></div>
+    <div class="info-grid">
+      <article class="page-info-card partner-card"><h3>Prize sponsors</h3><p>Discuss contributing prizes, gift cards or other rewards for a future eligible promotion, with agreed funding and fulfillment arrangements.</p><a class="detail-button" href="mailto:info@sweepstakejackpot.org?subject=Sweepstake%20Jackpot%20%E2%80%94%20Prize%20sponsorship">Discuss sponsorship <span aria-hidden="true">→</span></a></article>
+      <article class="page-info-card partner-card"><h3>Promotion organizers</h3><p>Explore co-branded campaigns or promotional listings, with clear responsibilities for official rules, eligibility and prize delivery.</p><a class="detail-button" href="mailto:info@sweepstakejackpot.org?subject=Sweepstake%20Jackpot%20%E2%80%94%20Promotion%20collaboration">Discuss a collaboration <span aria-hidden="true">→</span></a></article>
+      <article class="page-info-card partner-card"><h3>Media and affiliate partners</h3><p>Explore potential advertising, content or referral relationships. Commercial terms and disclosure requirements would be agreed before any campaign.</p><a class="detail-button" href="mailto:info@sweepstakejackpot.org?subject=Sweepstake%20Jackpot%20%E2%80%94%20Marketing%20partnership">Discuss marketing <span aria-hidden="true">→</span></a></article>
+    </div>
+    <div class="partner-contact">
+      <div class="support-box"><h2>Start a conversation</h2><p>Send a short introduction to our existing business enquiry address.</p><a class="contact-address" href="mailto:info@sweepstakejackpot.org">info@sweepstakejackpot.org</a><ul><li>Your business name and website</li><li>The type of collaboration you're interested in</li><li>A brief description of your proposed campaign</li></ul><a class="btn" href="mailto:info@sweepstakejackpot.org?subject=Sweepstake%20Jackpot%20%E2%80%94%20Partnership%20enquiry&amp;body=Hello%20Sweepstake%20Jackpot%2C%0A%0AI%20would%20like%20to%20discuss%20a%20possible%20partnership.%0A%0ABusiness%20name%3A%0AWebsite%3A%0AType%20of%20partnership%3A%0AProposed%20promotion%20or%20collaboration%3A%0A%0AThank%20you.">Email business enquiries <span aria-hidden="true">→</span></a></div>
+      <div class="support-box"><h2>What happens next?</h2><p>We can discuss the idea, intended market, responsibilities, terms and the approvals needed for a future campaign. Sending an enquiry does not create a partnership or authorize a promotion.</p><div class="safety-note"><strong>Keep sensitive data private.</strong><p>Do not send bank details, passwords, winning codes or identity documents in your initial enquiry.</p></div></div>
+    </div>
   </div>
 </section>
 <section class="page-view" data-view="about" hidden>
   <div class="wrap inner-page">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span>About</span></nav>
     <div class="page-hero">
-      <div class="page-hero-copy"><span class="eyebrow">About us</span><h1 tabindex="-1">Welcome to <span class="gold">Sweepstake Jackpot</span></h1><p>We are building a destination for discovering sweepstakes, scratch-and-win opportunities, jackpot promotions and casino-themed promotional information.</p></div>
+      <div class="page-hero-copy"><span class="eyebrow">About us</span><h1 tabindex="-1">Welcome to <span class="gold">Sweepstake Jackpot</span></h1><p>Sweepstake Jackpot is being prepared as a destination for discovering sweepstakes, scratch-and-win opportunities, jackpot promotions and related promotional information.</p></div>
       <div class="page-hero-art art-about" role="img" aria-label="Gold trophy and illustrated scratch cards against emerald velvet"></div>
     </div>
-    <div class="page-content"><h2>What we're building</h2><div class="info-grid full-info">
+    <div class="page-content"><h2>Our focus</h2><div class="info-grid full-info">
       <article class="page-info-card"><h3>Explore promotions</h3><p>Browse categories and discover future opportunities in one place.</p></article>
       <article class="page-info-card"><h3>Clear information</h3><p>Find official rules, eligibility and participation details before entering promotions.</p></article>
       <article class="page-info-card"><h3>Secure prize claims</h3><p>A planned claim center will allow eligible winners to submit codes for verification when ready.</p></article>
-    </div><div class="information-panel"><h2>Our website is in its preview phase</h2><p>We are developing the website and will publish confirmed business, promotion and contact information before opening entries or claims. There are currently no live prize draws or wagering services.</p><a class="btn secondary" href="#/contact">Contact information <span aria-hidden="true">→</span></a></div></div>
+    </div><div class="information-panel"><h2>Our launch status</h2><p>We are preparing future promotions for Canada and the United States. Confirmed organizer details, eligible locations and promotion-specific rules will be published before entries open. There are currently no live draws or wagering services.</p><a class="btn secondary" href="#/contact">Contact information <span aria-hidden="true">→</span></a></div></div>
   </div>
 </section>
 <section class="page-view" data-view="contact" hidden>
@@ -494,13 +551,13 @@ footer{border-top:1px solid #c7ad6833;background:#060d0a;color:var(--muted);padd
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span>Contact</span></nav>
     <div class="page-intro"><span class="eyebrow">Contact us</span><h1 tabindex="-1">How can we <span class="gold">help?</span></h1><p>Find guidance about our website, promotion listings and the planned prize claim center.</p></div>
     <div class="contact-grid">
-      <div class="support-box"><h2>General enquiries</h2><p>For questions about Sweepstake Jackpot, our website or business enquiries.</p><a class="contact-address" href="mailto:info@sweepstakejackpot.org">info@sweepstakejackpot.org</a></div>
-      <div class="support-box"><h2>Website support</h2><p>For technical help and questions about the claim center preview.</p><a class="contact-address" href="mailto:support@sweepstakejackpot.org">support@sweepstakejackpot.org</a></div>
+      <div class="support-box"><h2>General enquiries</h2><p>For questions about Sweepstake Jackpot, our website or business enquiries.</p><a class="contact-address" href="mailto:info@sweepstakejackpot.org">info@sweepstakejackpot.org</a><div><a class="btn secondary" href="#/partners">Partnership opportunities <span aria-hidden="true">→</span></a></div></div>
+      <div class="support-box"><h2>Website support</h2><p>For website questions and information about the prize claim center.</p><a class="contact-address" href="mailto:support@sweepstakejackpot.org">support@sweepstakejackpot.org</a></div>
     </div>
     <div class="information-panel"><h2>Contact safely</h2><p>These addresses open your email app. Please do not send actual winning codes, passwords, payment information or identity documents. No real claims are being accepted by email or through the website.</p><a class="btn secondary" href="#/claim">Open prize claim center <span aria-hidden="true">→</span></a></div>
     <section class="faq-section"><h2>Frequently asked questions</h2>
-      <details><summary>Are there active sweepstakes or jackpot promotions?</summary><p>Not yet. This website is currently a preview. Each approved promotion will have its own official rules and eligibility information.</p></details>
-      <details><summary>Where do I submit a winning code?</summary><p>The <a class="inline-link" href="#/claim">prize claim center</a> has a fictional demonstration only. Real claim submissions and payments are not accepted.</p></details>
+      <details><summary>Are there active sweepstakes or jackpot promotions?</summary><p>Not yet. Each promotion will have its own official rules and eligibility information when announced.</p></details>
+      <details><summary>Where do I submit a winning code?</summary><p>The <a class="inline-link" href="#/claim">prize claim center</a> is closed. Do not send winning codes or payments by email.</p></details>
       <details><summary>Where can I read the official rules?</summary><p>See our <a class="inline-link" href="#/rules">promotion rules page</a>. Promotion-specific official rules will be provided before any entries open.</p></details>
       <details><summary>How can I contact Sweepstake Jackpot?</summary><p>Use either of the email addresses above. There is no live support form. Please do not send sensitive information.</p></details>
     </section>
@@ -510,19 +567,19 @@ footer{border-top:1px solid #c7ad6833;background:#060d0a;color:var(--muted);padd
 <section class="page-view" data-view="rules" hidden>
   <div class="wrap inner-page legal-content">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span>Promotion Rules</span></nav>
-    <div class="page-intro"><h1 tabindex="-1">Promotion <span class="gold">rules</span></h1><p>Information about the preview and planned official rules.</p><div class="page-status"><span class="status-dot"></span> No promotions open</div></div>
-    <div class="information-panel"><h2>Current website status</h2><p>This website is in development. There are no open promotions, entry opportunities, redeemable prizes or live claim submissions. The claim demonstration is fictional and has no cash value.</p></div>
-    <div class="information-panel"><h2>Before a promotion opens</h2><p>Promotion-specific official rules will be published before participation becomes available. They will explain the confirmed details, including:</p><ul><li>Organizer and eligibility requirements</li><li>Opening and closing dates and how to enter</li><li>Prize details, selection process and chances of winning</li><li>Claim instructions, verification and applicable conditions</li></ul><p>No specific promotion's rules are currently published. This preview information is not an invitation to enter a contest.</p></div>
+    <div class="page-intro"><h1 tabindex="-1">Promotion <span class="gold">rules</span></h1><p>Information about promotion-specific official rules and participation.</p><div class="page-status"><span class="status-dot"></span> No promotions open</div></div>
+    <div class="information-panel"><h2>Current website status</h2><p>There are no open promotions, entry opportunities, redeemable prizes or live claim submissions.</p></div>
+    <div class="information-panel"><h2>Before a promotion opens</h2><p>Promotion-specific official rules will be published before participation becomes available. They will explain the confirmed details, including:</p><ul><li>Organizer and eligibility requirements</li><li>Opening and closing dates and how to enter</li><li>Prize details, selection process and chances of winning</li><li>Claim instructions, verification and applicable conditions</li></ul><p>No specific promotion rules are currently published. This information is not an invitation to enter a contest.</p></div>
     <div class="information-panel"><h2>Questions?</h2><p>For general enquiries, <a class="inline-link" href="#/contact">contact us</a>. Do not send actual prize codes or payment.</p></div>
   </div>
 </section>
 <section class="page-view" data-view="privacy" hidden>
   <div class="wrap inner-page legal-content">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span>Preview Privacy Notice</span></nav>
-    <div class="page-intro"><h1 tabindex="-1">Preview <span class="gold">privacy notice</span></h1><p>How information is handled on the current public website preview.</p></div>
-    <div class="information-panel"><h2>Claim demonstration</h2><p>The demo uses fictional sample details. Its code check takes place in the browser and the demo does not send, save or email a claim or connect to the admin database. Please do not enter real information.</p></div>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span>Privacy Notice</span></nav>
+    <div class="page-intro"><h1 tabindex="-1">Privacy <span class="gold">notice</span></h1><p>Information handling on the current informational website.</p></div>
+    <div class="information-panel"><h2>Entries, accounts and prize claims</h2><p>Public registration, entry submission and prize claim forms are not available. This website does not request banking details, payment information, identity documents or winning codes through a public form.</p></div>
     <div class="information-panel"><h2>Website hosting and email</h2><p>Hosting services may process technical information, such as IP addresses and browser information, to deliver and protect the website. If you choose to email a contact address, your email provider and the recipient's email services process the message. Please avoid including sensitive personal information.</p></div>
-    <div class="information-panel"><h2>Before real submissions open</h2><p>A full privacy notice covering the actual claim process, information use, retention, sharing and privacy enquiries will be prepared before real claims are enabled. For questions about this preview, <a class="inline-link" href="mailto:info@sweepstakejackpot.org">email us</a>.</p></div>
+    <div class="information-panel"><h2>Before real submissions open</h2><p>A full privacy notice covering the actual claim process, information use, retention, sharing and privacy enquiries will be prepared before real claims are enabled. For privacy enquiries, <a class="inline-link" href="mailto:info@sweepstakejackpot.org">email us</a>.</p></div>
   </div>
 </section>
 </main>
@@ -530,9 +587,9 @@ footer{border-top:1px solid #c7ad6833;background:#060d0a;color:var(--muted);padd
   <div class="wrap">
     <div class="footer-main">
       <div><a class="brand" href="#/home"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">SWEEPSTAKE<span>JACKPOT</span></span></a><p>A new destination for discovering sweepstakes and promotions.</p><div class="footer-contact"><a href="mailto:info@sweepstakejackpot.org">info@sweepstakejackpot.org</a><a href="mailto:support@sweepstakejackpot.org">support@sweepstakejackpot.org</a></div></div>
-      <nav class="footer-nav" aria-label="Footer navigation"><a href="#/home">Home</a><a href="#/sweepstakes">Promotions</a><a href="#/how-it-works">How It Works</a><a href="#/claim">Prize Claims</a><a href="#/about">About Us</a><a href="#/contact">Contact Us</a><a href="#/rules">Promotion Rules</a><a href="#/privacy">Privacy Notice</a></nav>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="#/home">Home</a><a href="#/promotions">Promotions</a><a href="#/how-it-works">How It Works</a><a href="#/claim">Prize Claims</a><a href="#/about">About Us</a><a href="#/partners">Partners</a><a href="#/contact">Contact Us</a><a href="#/rules">Promotion Rules</a><a href="#/privacy">Privacy Notice</a></nav>
     </div>
-    <div class="footer-bottom"><p>No active draws or prize claims are offered at this time. Future promotions will be subject to applicable law, official rules and eligibility requirements. Never share passwords, payment details or account security codes.</p><p>© <span id="year">2026</span> Sweepstake Jackpot.</p></div>
+    <div class="footer-bottom"><p>No active draws or prize claims are offered at this time. Future promotions will be subject to applicable law, official rules and eligibility requirements. Never share passwords, payment details or account security codes.</p><p>© <span id="year">2027</span> Sweepstake Jackpot.</p></div>
   </div>
 </footer>
 <script>
@@ -540,9 +597,9 @@ const menu=document.querySelector(".menu-toggle");
 const nav=document.querySelector("#main-nav");
 const views=new Map(Array.from(document.querySelectorAll("[data-view]"),element=>[element.dataset.view,element]));
 const pageTitles={
- home:"Discover. Explore. Celebrate.",sweepstakes:"Sweepstakes",scratch:"Scratch & Win",jackpots:"Jackpot Promotions",casino:"Casino Promotions","how-it-works":"How It Works",claim:"Prize Claim Center",about:"About Us",contact:"Contact Us",rules:"Promotion Rules",privacy:"Preview Privacy Notice"
+ home:"Discover. Explore. Celebrate.",promotions:"Promotion Directory",partners:"Partnerships",sweepstakes:"Sweepstakes",scratch:"Scratch & Win",jackpots:"Jackpot Promotions",casino:"Casino Promotions","how-it-works":"How It Works",claim:"Prize Claim Center",about:"About Us",contact:"Contact Us",rules:"Promotion Rules",privacy:"Privacy Notice"
 };
-const aliases={lottery:"jackpots",home:"home",sweepstakes:"sweepstakes",scratch:"scratch",claim:"claim","how-it-works":"how-it-works"};
+const aliases={lottery:"jackpots",home:"home",promotions:"promotions",partners:"partners",sweepstakes:"sweepstakes",scratch:"scratch",claim:"claim","how-it-works":"how-it-works"};
 let currentRoute=null;
 function closeMenu(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");}
 menu.addEventListener("click",()=>{const isOpen=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(isOpen));});
@@ -560,7 +617,7 @@ function renderRoute({initial=false}={}){
   views.forEach((view,key)=>{view.hidden=key!==route});
   document.title="Sweepstake Jackpot | "+pageTitles[route];
   document.querySelectorAll("nav a[href]").forEach(link=>{
-    if(link.getAttribute("href")==="#/"+route && !link.closest(".crumbs"))link.setAttribute("aria-current","page");
+    if((link.getAttribute("href")==="#/"+route || (link.getAttribute("href")==="#/promotions"&&["sweepstakes","scratch","jackpots","casino"].includes(route))) && !link.closest(".crumbs"))link.setAttribute("aria-current","page");
     else link.removeAttribute("aria-current");
   });
   closeMenu();
@@ -588,30 +645,6 @@ window.addEventListener("pageshow",()=>{if(currentRoute)renderRoute({initial:tru
 document.querySelector("#year").textContent=new Date().getFullYear();
 renderRoute({initial:true});
 
-// Public demonstration; no form action, storage, real-code validation or network requests.
-const demoCode=document.getElementById("demo-code");
-const demoFill=document.getElementById("demo-fill");
-const demoSubmit=document.getElementById("demo-submit");
-const demoResult=document.getElementById("demo-result");
-const demoTitle=document.getElementById("demo-result-title");
-const demoText=document.getElementById("demo-result-text");
-const sampleCode="DEMO-PREVIEW2027";
-function clearDemoResult(){demoResult.hidden=true;demoResult.classList.remove("error");demoTitle.textContent="";demoText.textContent="";}
-function simulateClaim(){
-  const matches=demoCode.value.trim().toUpperCase()===sampleCode;
-  demoResult.classList.toggle("error",!matches);
-  demoTitle.textContent=matches?"Demo completed":"Sample code not recognized";
-  demoText.textContent=matches?"The fictional claim preview is complete. No claim was submitted, no prize was awarded and no email was sent.":"Select Use sample code and try again. This demonstration does not check actual winning codes.";
-  demoCode.value="";
-  demoResult.hidden=false;
-}
-demoFill.disabled=false;
-demoSubmit.disabled=false;
-demoFill.addEventListener("click",()=>{demoCode.value=sampleCode;clearDemoResult();demoCode.focus()});
-demoSubmit.addEventListener("click",simulateClaim);
-demoCode.addEventListener("input",clearDemoResult);
-demoCode.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();simulateClaim()}});
-window.addEventListener("hashchange",()=>{if(currentRoute!=="claim"){demoCode.value="";clearDemoResult()}});
 </script>
 </body>
 </html>
