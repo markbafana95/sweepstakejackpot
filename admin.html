@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#091610">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n0GZWNrULVDPwvHzaamWUbZ0WkSOuICS9L344bRLEdc='; style-src 'sha256-GnDINC7kyt3kQ4VR2za05RDSITXv08FtUtSmsyF67/M='; connect-src https://aacihnipneknwymgcxae.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CRc+N5paxP5kRLXQUfyL/Y+g6NvQOKEVOvLiZ0wzQMA='; style-src 'sha256-LGupI1elLqWqSCd6iZgpznLS5myZza95LqqGhPVJrSk='; connect-src https://aacihnipneknwymgcxae.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Sweepstake Jackpot | Private Administration</title>
 <style>
 :root{color-scheme:dark;--bg:#07100e;--surface:#101d17;--surface2:#14271d;--ink:#f5f6ee;--muted:#a7b8ac;--gold:#e9c16b;--line:#334b3c;--green:#7bdbad;--red:#ffb1a3}
@@ -121,7 +121,7 @@ td:first-child{width:40%;font-weight:700}
 .claim-note{margin-top:14px}
 @media(max-width:420px){.claim-metrics{gap:6px}.claim-metrics .metric{padding:10px 7px}.claim-metrics .metric .label{font-size:11px}}
 
-/* V1.8: private planning workspace */
+/* V2.0: flexible private cash prize planning */
 .dashboard-grid{grid-template-columns:minmax(0,1fr)}
 .promotion-panel,.form-panel,.preview-panel{min-width:0;max-width:none}
 .promotion-toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(140px,1fr) minmax(140px,1fr);gap:12px;margin-bottom:8px}
@@ -134,9 +134,12 @@ td:first-child{width:40%;font-weight:700}
 .promo-actions .btn{min-height:36px;padding:5px 10px}
 .prize-plan{border:1px solid #405a47;border-radius:11px;padding:17px;margin:0 0 18px;background:#0c1912;min-width:0}
 .prize-plan .panel-head{margin-bottom:10px}
-.prize-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,130px) auto;gap:10px;align-items:end;margin-top:10px}
+.prize-row{display:grid;grid-template-columns:minmax(160px,2fr) minmax(75px,.55fr) minmax(150px,1.2fr) minmax(80px,.6fr) auto;gap:10px;align-items:end;margin-top:14px}
 .prize-row label{margin:0;min-width:0}
 .prize-row .btn{min-height:45px}
+.prize-row input,.prize-row select{width:100%;min-width:0}
+.cash-summary{margin:16px 0 0;padding:12px;border:1px solid #546548;border-radius:9px;color:var(--gold);background:#17271b;overflow-wrap:anywhere;font-weight:600;font-size:14px}
+.preview-card .cash-summary{margin:0 0 16px}
 .preview-panel{margin-top:20px}
 .preview-card{padding:24px;border:1px solid #bca56066;border-radius:14px;max-width:780px;background:radial-gradient(ellipse at top right,#254c38,#0d1a13 72%);overflow-wrap:anywhere}
 .preview-card h3{font-size:clamp(24px,4vw,35px);line-height:1.14;color:var(--gold);margin:12px 0}
@@ -236,8 +239,10 @@ td:first-child{width:40%;font-weight:700}
         </div>
         <p class="fine">Dates are for planning only and will never open or close a promotion automatically.</p>
         <fieldset class="prize-plan"><legend>Planned prizes (optional)</legend>
-          <div class="panel-head"><div><p>Describe up to 10 planned prize types and quantities. These are internal notes only; no prize or code is issued.</p></div><button class="btn secondary small" id="add-prize" type="button">+ Add prize</button></div>
+          <div class="panel-head"><div><p>Add up to 10 prize types. Set an optional cash amount per prize, or leave it blank until your budget is decided. No bank account or payment setup is required.</p></div><button class="btn secondary small" id="add-prize" type="button">+ Add prize</button></div>
           <div id="prize-rows"></div><p class="fine" id="prize-empty">No planned prizes yet.</p>
+          <p class="fine">Enter an amount like 1500.00, without a currency symbol or commas. You can change or remove planned amounts at any time while the promotion is a draft.</p>
+          <p class="cash-summary" id="cash-plan-summary" role="status" aria-live="polite">No cash amounts set.</p>
         </fieldset>
         <div class="form-actions promo-actions"><button id="preview-draft" class="btn secondary" type="button">Preview draft</button><button id="cancel-draft" class="btn secondary" type="button">Cancel</button><button id="save-draft" class="btn" type="submit">Save private draft</button></div>
       </form>
@@ -251,8 +256,9 @@ td:first-child{width:40%;font-weight:700}
         <p class="preview-meta" id="preview-meta"></p>
         <p id="preview-description"></p>
         <h4>Planned prizes</h4><ul id="preview-prizes"></ul>
+        <p class="cash-summary" id="preview-cash-summary"></p>
         <p class="fine" id="preview-rules"></p>
-        <div class="note">Planning only. Dates and prize quantities are not an offer, an authorization or a live prize inventory.</div>
+        <div class="note">Planning only. Dates, amounts and quantities are estimates, not confirmed funding, an offer, or a live prize inventory.</div>
       </article>
     </section>
     <section id="test-panel" class="panel test-panel">
@@ -331,7 +337,7 @@ td:first-child{width:40%;font-weight:700}
     </section>
   </section>
 </main>
-<footer class="footer">Sweepstake Jackpot · Private administration · Version 1.5</footer>
+<footer class="footer">Sweepstake Jackpot · Private administration · Version 2.0</footer>
 <script>
 "use strict";
 const PROJECT_URL="https://aacihnipneknwymgcxae.supabase.co";
@@ -507,7 +513,8 @@ function renderPromotionList(){
   $("promotion-body").replaceChildren();
   for(const p of items){
     const row=document.createElement("tr");
-    testCell(row,p.title,Array.isArray(p.prizes)&&p.prizes.length?p.prizes.length+" planned prize type"+(p.prizes.length===1?"":"s"):"");
+    const tiers=Array.isArray(p.prizes)?p.prizes:[];
+    testCell(row,p.title,tiers.length?tiers.length+" planned prize type"+(tiers.length===1?"":"s")+" · "+cashSummary(tiers):"");
     testCell(row,categoryLabels[p.category]||p.category);
     testCell(row,p.starts_on||p.ends_on?dateLabel(p.starts_on)+" – "+dateLabel(p.ends_on):"Not set");
     const statusCell=testCell(row,""),status=document.createElement("span");
@@ -539,7 +546,7 @@ $("refresh").addEventListener("click",()=>withButton("refresh",async version=>{
 }));
 function clearPreview(){
   $("promotion-preview").hidden=true;
-  for(const id of ["preview-title","preview-meta","preview-description","preview-rules"])$(id).textContent="";
+  for(const id of ["preview-title","preview-meta","preview-description","preview-rules","preview-cash-summary"])$(id).textContent="";
   $("preview-prizes").replaceChildren();
 }
 function showPromotionPreview(p){
@@ -550,11 +557,53 @@ function showPromotionPreview(p){
   $("preview-prizes").replaceChildren();
   const items=Array.isArray(p.prizes)?p.prizes:[];
   for(const entry of (items.length?items:[{label:"No planned prizes yet",quantity:null}])){
-    const li=document.createElement("li");li.textContent=(entry.quantity===null?"":String(entry.quantity)+" × ")+String(entry.label);$("preview-prizes").appendChild(li);
+    const li=document.createElement("li");
+    const cents=parseCashCents(entry.cash_amount);
+    const detail=entry.quantity===null?"":(cents!==null&&validCurrency(entry.cash_currency)?" — "+formatCash(cents,entry.cash_currency)+" each":" — amount not set");
+    li.textContent=(entry.quantity===null?"":String(entry.quantity)+" × ")+String(entry.label)+detail;$("preview-prizes").appendChild(li);
   }
+  $("preview-cash-summary").textContent=cashSummary(items);
   $("promotion-preview").hidden=false;$("preview-title").focus();
 }
 $("close-preview").addEventListener("click",clearPreview);
+function validCurrency(c){return c==="USD"||c==="CAD";}
+function parseCashCents(value){
+  if(typeof value!=="string"||!/^[0-9]{1,12}([.][0-9]{1,2})?$/.test(value))return null;
+  const [whole,fraction=""]=value.split(".");
+  const cents=BigInt(whole)*100n+BigInt(fraction.padEnd(2,"0"));
+  return cents>0n?cents:null;
+}
+function cashDecimal(cents){return String(cents/100n)+"."+String(cents%100n).padStart(2,"0");}
+function formatCash(cents,currency){
+  const [whole,fraction]=cashDecimal(cents).split(".");
+  return currency+" $"+whole.replace(/\B(?=(\d{3})+(?!\d))/g,",")+"."+fraction;
+}
+function cashSummary(items){
+  const totals={USD:0n,CAD:0n};
+  let unpriced=0;
+  for(const item of items){
+    if(!Number.isInteger(item.quantity)||item.quantity<1||item.quantity>100000)return "Check planned prize quantities.";
+    if(item.cash_amount===undefined){unpriced++;continue;}
+    const cents=parseCashCents(item.cash_amount);
+    if(cents===null||!validCurrency(item.cash_currency))return "Check planned cash amounts and currencies.";
+    totals[item.cash_currency]+=cents*BigInt(item.quantity);
+  }
+  const parts=["USD","CAD"].filter(c=>totals[c]>0n).map(c=>formatCash(totals[c],c));
+  if(!parts.length)return "No cash amounts set.";
+  if(unpriced)parts.push(unpriced+" unpriced prize type"+(unpriced===1?"":"s"));
+  return "Planned cash total: "+parts.join(" · ");
+}
+function collectPrizeRows(){
+  return prizeRows.map(r=>{
+    const item={label:r.label.value.trim(),quantity:Number(r.qty.value)};
+    const amount=r.amount.value.trim();
+    if(amount){item.cash_amount=amount;item.cash_currency=r.currency.value;}
+    return item;
+  });
+}
+function updateCashSummary(){
+  $("cash-plan-summary").textContent=cashSummary(collectPrizeRows());
+}
 function resetPrizes(items=[]){
   prizeRows=[];$("prize-rows").replaceChildren();
   for(const item of items.slice(0,10))addPrize(item);
@@ -563,7 +612,8 @@ function resetPrizes(items=[]){
 function updatePrizeControls(){
   $("prize-empty").hidden=prizeRows.length>0;
   $("add-prize").disabled=planBusy||prizeRows.length>=10;
-  for(const r of prizeRows){r.label.disabled=planBusy;r.qty.disabled=planBusy;r.remove.disabled=planBusy;}
+  for(const r of prizeRows){r.label.disabled=planBusy;r.qty.disabled=planBusy;r.amount.disabled=planBusy;r.currency.disabled=planBusy;r.remove.disabled=planBusy;}
+  updateCashSummary();
 }
 function addPrize(item={}){
   if(planBusy||prizeRows.length>=10)return;
@@ -572,9 +622,13 @@ function addPrize(item={}){
   const qty=document.createElement("input");qty.type="number";qty.min="1";qty.max="100000";qty.step="1";qty.value=String(item.quantity??1);
   const labelWrap=document.createElement("label");labelWrap.textContent="Prize description";labelWrap.appendChild(label);
   const qtyWrap=document.createElement("label");qtyWrap.textContent="Quantity";qtyWrap.appendChild(qty);
+  const amount=document.createElement("input");amount.type="text";amount.inputMode="decimal";amount.maxLength=15;amount.placeholder="Not set";amount.value=String(item.cash_amount??"");
+  const amountWrap=document.createElement("label");amountWrap.textContent="Cash amount each (optional)";amountWrap.appendChild(amount);
+  const currency=document.createElement("select");currency.add(new Option("USD","USD"));currency.add(new Option("CAD","CAD"));currency.value=validCurrency(item.cash_currency)?item.cash_currency:"USD";
+  const currencyWrap=document.createElement("label");currencyWrap.textContent="Currency";currencyWrap.appendChild(currency);
   const remove=makeButton("Remove",()=>{if(planBusy)return;prizeRows=prizeRows.filter(r=>r.row!==row);row.remove();updatePrizeControls()});
-  row.appendChild(labelWrap);row.appendChild(qtyWrap);row.appendChild(remove);$("prize-rows").appendChild(row);
-  prizeRows.push({row,label,qty,remove});updatePrizeControls();
+  row.appendChild(labelWrap);row.appendChild(qtyWrap);row.appendChild(amountWrap);row.appendChild(currencyWrap);row.appendChild(remove);$("prize-rows").appendChild(row);
+  prizeRows.push({row,label,qty,amount,currency,remove});qty.addEventListener("input",updateCashSummary);amount.addEventListener("input",updateCashSummary);currency.addEventListener("change",updateCashSummary);updatePrizeControls();
 }
 $("add-prize").addEventListener("click",()=>addPrize());
 function validPlanDate(value){
@@ -585,10 +639,17 @@ function validPlanDate(value){
 function readDraft(){
   const p_title=$("draft-title").value.trim(),p_category=$("draft-category").value,p_description=$("draft-description").value.trim(),p_rules_url=$("draft-rules").value.trim(),p_id=activeDraftId;
   const p_starts_on=$("draft-start").value||null,p_ends_on=$("draft-end").value||null;
-  const p_prizes=prizeRows.map(r=>({label:r.label.value.trim(),quantity:Number(r.qty.value)}));
+  const p_prizes=collectPrizeRows();
   if(p_title.length<3||p_title.length>150||!Object.hasOwn(categoryLabels,p_category)||p_description.length>3000||p_rules_url.length>1000||(p_rules_url&&!/^https:\/\/[^\s]+$/.test(p_rules_url)))return {error:"Enter a title of at least 3 characters, choose a category, and use an HTTPS rules URL if provided."};
   if(!validPlanDate(p_starts_on)||!validPlanDate(p_ends_on)||(p_starts_on&&p_ends_on&&p_ends_on<p_starts_on))return {error:"Enter valid planned dates; the end date cannot be before the start date."};
   if(p_prizes.some(p=>!p.label||p.label.length>160||!Number.isInteger(p.quantity)||p.quantity<1||p.quantity>100000))return {error:"Give each planned prize a description and a whole-number quantity from 1 to 100000."};
+  for(const p of p_prizes){
+    if(p.cash_amount!==undefined){
+      const cents=parseCashCents(p.cash_amount);
+      if(cents===null||!validCurrency(p.cash_currency))return {error:"Enter a positive cash amount with up to 12 whole-dollar digits and 2 decimal places, or leave it blank. Choose USD or CAD."};
+      p.cash_amount=cashDecimal(cents);
+    }
+  }
   return {p_id,p_title,p_category,p_description,p_rules_url,p_starts_on,p_ends_on,p_prizes};
 }
 function clearPlanEditor(){
@@ -626,7 +687,7 @@ $("draft-form").addEventListener("submit",async event=>{
   const draft=readDraft();if(draft.error){notice("draft-notice",draft.error,true);return;}
   const version=generation;setPlanBusy(true);
   try{
-    const saved=await rpc("sj_admin_save_promotion_plan",draft);
+    const saved=await rpc("sj_admin_save_cash_promotion_plan",draft);
     if(version!==generation)return;
     if(typeof saved!=="string"||!UUID_PATTERN.test(saved))throw new Error("Invalid save result");
     clearPlanEditor();clearPreview();
@@ -635,7 +696,7 @@ $("draft-form").addEventListener("submit",async event=>{
   }catch(e){
     if(version!==generation)return;
     if(e.status===401||e.status===403)await logout("Your session is no longer authorized. Sign in again.");
-    else notice("draft-notice",e.status===404?"Install the V1.8 SQL update before saving.":"Could not confirm the save. Refresh before retrying and check the draft details.",true);
+    else notice("draft-notice",e.status===404?"Install the V2.0 SQL update before saving.":"Could not confirm the save. Refresh before retrying and check the draft details.",true);
   }finally{if(version===generation)setPlanBusy(false);}
 });
 async function changeArchive(p,archive){
