@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#091610">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xmyhsHSjZgsLVplriwucY8WM73WqFqfIkDa9yARUFws='; style-src 'sha256-OnZ6u4H09YG2zxv1vP23AAwZMMU8B7Htr+U1s8eRFfQ='; connect-src https://aacihnipneknwymgcxae.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Sweepstake Jackpot | Private Claim Test</title>
+<style>
+:root{color-scheme:dark;--bg:#07100e;--surface:#101d17;--surface2:#14271d;--ink:#f5f6ee;--muted:#a7b8ac;--gold:#e9c16b;--line:#334b3c;--green:#7bdbad;--red:#ffb1a3}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 78% 0%,#173e2e,#07100e 47%);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif;min-height:100vh}
+[hidden]{display:none!important}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:wait;opacity:.6}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.app-header{border-bottom:1px solid #ad92554b;background:#08130ff5}
+.header-content{max-width:1240px;margin:auto;min-height:78px;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold);font-weight:900;font-size:17px;line-height:1.1;letter-spacing:.5px}
+.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:#152017;background:linear-gradient(135deg,#fff3bd,#d3a140);font-size:24px;box-shadow:0 4px 20px #e8c16b24}
+.brand span small{display:block;color:#d0dbd2;font-size:11px;letter-spacing:2px;font-weight:700;margin-top:5px}
+.header-right{display:flex;align-items:center;gap:18px}
+.header-link{font-size:13px;font-weight:700}
+.wrap{max-width:1240px;padding:34px 28px 55px;margin:auto}
+.auth-layout{display:grid;place-items:center;min-height:calc(100vh - 190px)}
+.auth-panel{max-width:492px;width:100%;padding:30px;border:1px solid #b69b575c;border-radius:20px;background:linear-gradient(145deg,#172b20,#101b16);box-shadow:0 22px 80px #0005}
+.eyebrow{font-weight:800;color:var(--gold);font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(29px,4vw,42px);line-height:1.15;letter-spacing:-1px;margin:10px 0 8px}
+h2{font-size:24px;letter-spacing:-.4px;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 8px}
+p{color:var(--muted);margin-bottom:18px}
+label{display:grid;gap:6px;color:#d8e3db;font-weight:700;font-size:13px;margin-bottom:15px}
+input,select,textarea{color:var(--ink);width:100%;padding:11px 12px;background:#0b1812;border:1px solid #425648;border-radius:8px;min-height:45px}
+textarea{min-height:106px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#82988a}
+.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:44px;border:1px solid #e2bd6b;padding:10px 17px;border-radius:9px;background:linear-gradient(135deg,#fff0bc,#d5a446);color:#211b0e;font-weight:800}
+.btn.secondary{border:1px solid #526c57;color:var(--gold);background:#152a1e}
+.btn.small{font-size:13px;padding:8px 13px;min-height:39px}
+.btn.block{width:100%;margin-top:3px}
+.fine{font-size:12px;color:var(--muted)}
+.note{border:1px solid #bfaa5a42;background:#c5ab5510;padding:12px 14px;border-radius:9px;color:#e8d8ad;font-size:13px;margin:0 0 18px}
+.notice{margin:14px 0 0;padding:11px 13px;border:1px solid #53745f;border-radius:9px;color:#c0ecd0;background:#11281b;font-size:13px;overflow-wrap:anywhere}
+.notice.error{color:var(--red);background:#381e18;border-color:#94574b}
+.auth-help{margin-top:17px;border-top:1px solid var(--line);padding-top:15px}
+.auth-help summary{cursor:pointer;color:var(--gold);font-size:13px;font-weight:700}
+.auth-help p{font-size:12px;margin:12px 0 0}
+.secret{padding:12px;background:#0b1710;border:1px solid var(--line);border-radius:8px;color:var(--gold);font:14px/1.6 monospace;overflow-wrap:anywhere;margin-bottom:16px;user-select:all}
+.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}
+.heading p{margin:5px 0 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.status{display:inline-flex;align-items:center;gap:7px;color:#c9f0d8;font-size:12px;font-weight:700;background:#19382a;border:1px solid #41634e;padding:5px 9px;border-radius:6px}
+.status::before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%}
+.banner{border:1px solid #866d40;background:#352b16a6;padding:13px 17px;border-radius:11px;color:#f1dfa6;display:flex;align-items:flex-start;gap:12px;margin-bottom:20px;font-size:13px}
+.banner strong{color:#fff0bc}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 24px}
+.metric{padding:21px 19px;border:1px solid #47604b;border-radius:14px;background:linear-gradient(145deg,#1b3426,#101e17);min-width:0}
+.metric .label{color:#afc5b6;font-size:13px;font-weight:700;display:block}
+.metric .value{display:block;color:var(--gold);font-size:31px;font-weight:800;line-height:1.3;margin:6px 0 3px}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:18px}
+.panel{border:1px solid #435b49;border-radius:15px;background:#111e17;padding:23px}
+.panel-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin:0 0 18px}
+.panel-head p{font-size:13px;margin:0}
+.table-scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:440px}
+th,td{text-align:left;border-bottom:1px solid #ffffff13;padding:13px 8px;font-size:13px}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+td{color:#e5ede5;overflow-wrap:anywhere}
+td:first-child{width:40%;font-weight:700}
+.table-empty{padding:34px 16px;border:1px dashed #52634f;border-radius:10px;text-align:center;color:var(--muted);font-size:14px}
+.table-empty strong{display:block;color:#f1f3ed;font-size:16px;margin-bottom:6px}
+.pill{font-size:11px;font-weight:700;text-transform:capitalize;padding:4px 8px;border:1px solid #857343;border-radius:4px;color:#e7cd90;background:#bda75f17;white-space:nowrap}
+.counter-row{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:13px 0;border-bottom:1px solid #ffffff12;color:#bdcfc2}
+.counter-row strong{color:var(--gold);font-size:19px}
+.counter-row:last-of-type{margin-bottom:16px}
+.form-panel{margin-top:20px;max-width:760px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-actions{display:flex;justify-content:flex-end;gap:10px}
+.footer{padding:18px 28px;border-top:1px solid #ad925528;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:850px){.dashboard-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:25px 18px 42px}.header-content{padding:13px 18px}.heading{align-items:flex-start;flex-direction:column}.brand{font-size:14px}.brand-mark{width:36px;height:36px}.header-right{gap:10px}.header-link{font-size:12px}.auth-panel{padding:23px}.panel{padding:20px}.form-row{grid-template-columns:1fr}}
+@media(max-width:365px){.brand span small{font-size:9px}.header-content{gap:10px}.metric{padding:15px}.metric .value{font-size:26px}.header-link{display:none}}
+.key-setting{margin:-5px 0 15px;font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.text-button{padding:2px 0;background:none;border:0;color:var(--gold);font-size:12px;font-weight:700;text-decoration:underline}
+
+.claim-workspace{max-width:1060px;margin:auto}
+.claim-workspace .heading{margin-bottom:20px}
+.flow-columns{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:20px;align-items:start}
+.flow-panel{min-width:0}
+.flow-panel h2{margin:0 0 8px}
+.flow-panel .note{margin:12px 0 19px}
+.field-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+input[readonly]{color:#c0d1c4;background:#17281d}
+.claim-steps{margin-bottom:20px}
+.claim-steps li{padding:7px 0;color:var(--muted)}
+#check-result,#claim-notice,#track-notice{white-space:pre-wrap}
+.receipt{margin:20px 0 0;padding:18px;border:1px solid #c3a45b75;background:#211e13;border-radius:12px}
+.receipt h3{color:var(--gold);margin-bottom:8px}
+.receipt .fine{margin:8px 0}
+.receipt input{font-size:13px;font-family:monospace;overflow-wrap:anywhere}
+.receipt .actions{margin-top:10px}
+.track-card{margin-top:18px;padding:21px;border:1px solid #54765b;border-radius:12px;background:#13281d;overflow-wrap:anywhere}
+.track-card .track-label{font-size:12px;color:var(--muted);margin:0}
+.track-card h3{font-size:24px;margin:5px 0 12px}
+.track-card p{font-size:14px;margin:7px 0;white-space:pre-wrap}
+.track-card .pill{font-size:12px}
+.track-card .pill.approved{color:#b9ebcc;background:#1a3b2a;border-color:#588268}
+.track-card .pill.rejected{color:#ffb7a9;background:#3d211c;border-color:#92594e}
+.track-card .pill.pending{color:#f2d799}
+.track-card .note{margin-bottom:0}
+@media(max-width:850px){.flow-columns,.field-pair{grid-template-columns:1fr}.flow-panel{padding:20px}.claim-workspace .heading{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="app-header"><div class="header-content">
+  <a class="brand" href="/claim-test" aria-label="Sweepstake Jackpot claim test"><span class="brand-mark" aria-hidden="true">✦</span><span>SWEEPSTAKE JACKPOT<small>PRIVATE CLAIM TEST</small></span></a>
+  <div class="header-right"><a class="header-link" href="/admin" target="_blank" rel="noopener noreferrer">Admin dashboard</a><button hidden id="logout" class="btn secondary small" type="button">Sign out</button></div>
+</div></header>
+<main class="wrap">
+  <section id="signin-view" class="auth-layout">
+    <div class="auth-panel">
+      <span class="eyebrow">Authorized access</span><h1>Private claim test sign-in</h1>
+      <p>Use your existing administrator account and authenticator to access the end-to-end claim test. Public claims are not open.</p>
+      <form id="login-form" autocomplete="on" novalidate>
+        <label id="key-field">Supabase publishable key<input id="project-key" type="text" required autocomplete="off" spellcheck="false" placeholder="sb_publishable_…"></label>
+        <div class="key-setting"><span id="key-caption">Your browser will remember only this public key after successful verification.</span><button hidden class="text-button" id="change-key" type="button">Change key</button></div>
+        <label>Email address<input id="email" type="email" autocomplete="username" required placeholder="Your administrator email"></label>
+        <label>Password<input id="password" type="password" required autocomplete="current-password" placeholder="Your administrator password"></label>
+        <button id="login-button" class="btn block" type="submit">Sign in securely</button>
+      </form>
+      <div id="login-notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <details class="auth-help"><summary>Where do I find the publishable key?</summary><p>Open your Supabase project Settings → API Keys and copy only the publishable key starting with <strong>sb_publishable_</strong>. This is the public project identifier. Never enter a secret key or a service role key here.</p></details>
+    </div>
+  </section>
+  <section id="mfa-view" class="auth-layout" hidden>
+    <div class="auth-panel">
+      <span class="eyebrow">Two-step verification</span><h1 id="mfa-title">Verify your login</h1>
+      <p id="mfa-description">Use the six-digit code from your authenticator app.</p>
+      <form id="mfa-form" hidden novalidate>
+        <label>Six-digit authenticator code<input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required></label>
+        <button id="verify-button" class="btn block" type="submit">Verify and open claim test</button>
+      </form>
+      <div id="mfa-notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <p class="fine auth-help">Lost access to your authenticator? Use your Supabase project owner account to manage your account securely.</p>
+    </div>
+  </section>
+
+  <section id="test-view" class="claim-workspace" hidden>
+    <div class="heading">
+      <div><span class="eyebrow">Private end-to-end test · V1.9</span><h1>Prize claim workflow</h1><p>Verify a dummy code, submit fictional details and track the resulting test claim.</p></div>
+      <div class="actions"><a class="btn secondary" href="/admin" target="_blank" rel="noopener noreferrer">Open admin dashboard ↗</a></div>
+    </div>
+    <div class="banner"><strong>Test only.</strong><span>Administrator access required. No actual prizes, payments, public entries or personal details. The public website is unchanged.</span></div>
+    <div class="flow-columns">
+      <section class="panel flow-panel">
+        <h2>Submit a fictional claim</h2>
+        <p>Use an unused dummy code generated or imported in your admin dashboard. This connects to the existing private test database.</p>
+        <form id="claim-test-form" novalidate autocomplete="off">
+          <div class="field-pair">
+            <label>Fictional name<input id="sample-name" value="Test Web Entrant" readonly></label>
+            <label>Fictional email<input id="sample-email" type="email" value="webclaim@example.test" readonly></label>
+          </div>
+          <label>Dummy winning code<input id="claim-code" type="text" placeholder="TEST-…" maxlength="45" autocomplete="off" spellcheck="false" autocapitalize="characters"></label>
+          <div class="actions"><button id="check-code" class="btn secondary" type="button">Verify test code</button><button id="submit-claim" class="btn" type="submit" disabled>Submit test claim</button></div>
+        </form>
+        <div id="check-result" class="notice" role="status" aria-live="polite" hidden></div>
+        <div id="claim-notice" class="notice" role="status" aria-live="polite" hidden></div>
+        <section id="receipt-box" class="receipt" hidden>
+          <h3>Test claim reference</h3>
+          <p class="fine">Save this reference for status checks. It is not a real prize or authorization.</p>
+          <label>Reference number<input id="receipt-output" readonly autocomplete="off"></label>
+          <button id="copy-receipt" type="button" class="btn secondary small">Copy reference</button>
+          <p id="copy-notice" class="fine" role="status"></p>
+          <p class="fine">Next, review the fictional claim in the Admin Dashboard, then return here and refresh its status.</p>
+        </section>
+      </section>
+      <section class="panel flow-panel">
+        <h2>Track a test claim</h2>
+        <p>Check the current database status using the reference from your fictional claim. Only the administrator who submitted it can retrieve it here.</p>
+        <form id="track-form" novalidate autocomplete="off">
+          <label>Test claim reference<input id="track-reference" type="text" maxlength="36" autocomplete="off" spellcheck="false" placeholder="Paste reference number"></label>
+          <button id="track-status" class="btn secondary block" type="submit">Refresh claim status</button>
+        </form>
+        <div id="track-notice" class="notice" role="status" aria-live="polite" hidden></div>
+        <article id="track-card" class="track-card" hidden aria-live="polite">
+          <p class="track-label">Test claim status</p>
+          <h3 id="track-heading"></h3>
+          <span id="track-pill" class="pill"></span>
+          <p id="track-promotion"></p>
+          <p id="track-prize"></p>
+          <p id="track-code"></p>
+          <p id="track-dates"></p>
+          <div id="track-explanation" class="note"></div>
+        </article>
+      </section>
+    </div>
+  </section>
+</main>
+<footer class="footer">Sweepstake Jackpot · Private claim testing · Version 1.9</footer>
+<script>
+"use strict";
+const PROJECT_URL="https://aacihnipneknwymgcxae.supabase.co";
+const KEY_PATTERN=/^sb_publishable_[A-Za-z0-9_-]{15,}$/;
+const KEY_STORAGE="sj_public_project_key_v1";
+const CLAIM_NAME=/^Test [A-Za-z0-9 -]{2,45}$/;
+const CLAIM_EMAIL=/^[a-z0-9][a-z0-9._+-]{0,49}@example[.]test$/;
+const TEST_PATTERN=/^TEST-[A-Z0-9]{8,40}$/;
+const UUID_PATTERN=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+const $=id=>document.getElementById(id);
+let apiKey="",accessToken="",factorId="",generation=0,lastActivity=0,deadline=0;
+let authorized=false,busy=false,verifiedCode="";
+const views=["signin-view","mfa-view","test-view"];
+function showView(id){views.forEach(name=>$(name).hidden=name!==id);$("logout").hidden=id==="signin-view";}
+function notice(id,message="",error=false){const node=$(id);node.textContent=message;node.hidden=!message;node.classList.toggle("error",error);}
+function isPublishable(key){return KEY_PATTERN.test(key);}
+function savedKey(){
+  try{const key=localStorage.getItem(KEY_STORAGE)||"";return isPublishable(key)?key:"";}catch{return "";}
+}
+function refreshKeyField(){
+  const key=savedKey();
+  if(key){$("project-key").value=key;$("key-field").hidden=true;$("change-key").hidden=false;$("key-caption").textContent="Public project key remembered on this browser.";}
+  else{$("key-field").hidden=false;$("change-key").hidden=true;$("key-caption").textContent="Only the public project key will be remembered after verification.";}
+}
+function rememberKey(){
+  try{if(isPublishable(apiKey))localStorage.setItem(KEY_STORAGE,apiKey);}catch{}
+  refreshKeyField();
+}
+$("change-key").addEventListener("click",()=>{
+  try{localStorage.removeItem(KEY_STORAGE);}catch{}
+  $("project-key").value="";$("key-field").hidden=false;$("change-key").hidden=true;$("key-caption").textContent="Enter the current publishable key.";$("project-key").focus();
+});
+function failMessage(){return "The request could not be completed. Check your connection and try again. If it persists, contact the project owner.";}
+
+function clearTrack(){
+  $("track-card").hidden=true;
+  for(const id of ["track-heading","track-pill","track-promotion","track-prize","track-code","track-dates","track-explanation"])$(id).textContent="";
+}
+function resetSecrets(){
+  accessToken="";factorId="";lastActivity=0;deadline=0;authorized=false;busy=false;verifiedCode="";
+  $("email").value="";$("password").value="";$("otp").value="";
+  $("mfa-form").hidden=true;
+  $("claim-code").value="";$("track-reference").value="";$("receipt-output").value="";
+  $("receipt-box").hidden=true;$("copy-notice").textContent="";clearTrack();
+  for(const id of ["login-notice","mfa-notice","check-result","claim-notice","track-notice"])notice(id);
+  refreshKeyField();updateControls();
+}
+async function logout(reason=""){
+  const oldToken=accessToken,oldKey=apiKey;
+  generation++;resetSecrets();showView("signin-view");$("login-button").disabled=false;
+  $("verify-button").disabled=false;
+  if(reason)notice("login-notice",reason);
+  if(oldToken&&isPublishable(oldKey)){
+    try{await fetch(PROJECT_URL+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:oldKey,Authorization:"Bearer "+oldToken},cache:"no-store",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(8000)});}catch{}
+  }
+}
+async function request(path,{method="POST",body=undefined,token=accessToken}={}){
+  if(!isPublishable(apiKey))throw new Error("Invalid public key");
+  const headers={apikey:apiKey,"Content-Type":"application/json","Accept":"application/json"};
+  if(token)headers.Authorization="Bearer "+token;
+  const response=await fetch(PROJECT_URL+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(15000)});
+  let result=null;
+  if(response.status!==204){const text=await response.text();if(text){try{result=JSON.parse(text);}catch{throw new Error("Unexpected server response");}}}
+  if(!response.ok){const e=new Error("Request not authorized or failed");e.status=response.status;e.code=result?.code??result?.error_code;throw e;}
+  return result;
+}
+function rpc(name,body={}){return request("/rest/v1/rpc/"+name,{body});}
+function acceptToken(response){
+  if(typeof response?.access_token!=="string"||!response.access_token.includes("."))throw new Error("Invalid session");
+  accessToken=response.access_token;lastActivity=Date.now();
+  // Limit the in-page session to 60 minutes even if the token lasts longer.
+  const expiry=Number(response.expires_in);
+  deadline=Date.now()+Math.min(3600,Number.isFinite(expiry)&&expiry>0?expiry:3600)*1000;
+}
+async function withButton(buttonId,task){
+  const button=$(buttonId);if(button.disabled)return;
+  button.disabled=true;
+  const myGeneration=generation;
+  try{await task(myGeneration);}finally{if(myGeneration===generation)button.disabled=false;}
+}
+$("login-form").addEventListener("submit",async event=>{
+  event.preventDefault();notice("login-notice");
+  const key=$("project-key").value.trim(),email=$("email").value.trim(),password=$("password").value;
+  if(!isPublishable(key)){notice("login-notice","Enter only a Supabase publishable key starting with sb_publishable_. Never use a secret key.",true);return;}
+  if(!$("email").checkValidity()||!password){notice("login-notice","Enter your administrator email and password.",true);return;}
+  apiKey=key;$("password").value="";
+  await withButton("login-button",async version=>{
+    try{
+      const auth=await request("/auth/v1/token?grant_type=password",{body:{email,password},token:""});
+      if(version!==generation)return;
+      acceptToken(auth);
+      const allowed=await rpc("sj_admin_status");
+      if(version!==generation)return;
+      if(allowed!==true){await logout("This account is not authorized for the private claim test.");return;}
+      const user=await request("/auth/v1/user",{method:"GET"});
+      if(version!==generation)return;
+      const verified=Array.isArray(user?.factors)?user.factors.find(f=>f.factor_type==="totp"&&f.status==="verified"&&UUID_PATTERN.test(f.id)):null;
+      showView("mfa-view");
+      if(verified){
+        factorId=verified.id;$("mfa-title").textContent="Verify your login";$("mfa-description").textContent="Enter the six-digit code from your authenticator app.";$("mfa-form").hidden=false;$("otp").focus();
+      }else{
+        await logout("A verified authenticator is required. Set it up in your Admin Dashboard first.");return;
+      }
+    }catch{
+      if(version!==generation)return;
+      if(accessToken){await logout("Signed in, but the admin connection was not authorized or is not configured. Verify the database setup.");}
+      else notice("login-notice","Sign-in failed. Verify the publishable key, email and password, then try again.",true);
+    }
+  });
+});
+$("mfa-form").addEventListener("submit",async event=>{
+  event.preventDefault();notice("mfa-notice");
+  const code=$("otp").value.trim();$("otp").value="";
+  if(!/^[0-9]{6}$/.test(code)||!UUID_PATTERN.test(factorId)){notice("mfa-notice","Enter a valid six-digit authenticator code.",true);return;}
+  await withButton("verify-button",async version=>{
+    try{
+      const challenge=await request("/auth/v1/factors/"+factorId+"/challenge",{body:{}});
+      if(version!==generation)return;
+      if(!UUID_PATTERN.test(challenge?.id||""))throw new Error("Invalid challenge");
+      const verification=await request("/auth/v1/factors/"+factorId+"/verify",{body:{challenge_id:challenge.id,code}});
+      if(version!==generation)return;
+      acceptToken(verification);
+      factorId="";
+      // The database—not the browser—verifies the admin's AAL2 token.
+      const allowed=await rpc("sj_admin_claim_test_access");
+      if(version!==generation)return;
+      if(allowed!==true)throw new Error("Test access denied");
+      authorized=true;rememberKey();showView("test-view");updateControls();
+    }catch{
+      if(version!==generation)return;
+      if(!factorId){await logout("The second factor was accepted, but claim-test access was not authorized. Verify the database setup.");}
+      else notice("mfa-notice","Verification failed. Use the current code from your authenticator app and retry.",true);
+    }
+  });
+});
+
+const SAMPLE_NAME="Test Web Entrant",SAMPLE_EMAIL="webclaim@example.test";
+const normalizeCode=()=> $("claim-code").value.trim().toUpperCase();
+function updateControls(){
+  $("check-code").disabled=!authorized||busy;
+  $("submit-claim").disabled=!authorized||busy||!verifiedCode||verifiedCode!==normalizeCode();
+  $("track-status").disabled=!authorized||busy;
+  $("claim-code").disabled=busy;
+  $("track-reference").disabled=busy;
+  $("copy-receipt").disabled=!authorized||busy||!$("receipt-output").value;
+}
+function formatDate(value){
+  if(typeof value!=="string")return "—";
+  const d=new Date(value);return Number.isFinite(d.getTime())?d.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):"—";
+}
+function actionError(e){
+  if(e.code==="23505")return "This dummy code already has a test claim. No duplicate was added.";
+  if(e.code==="P0002")return "No matching test code was found.";
+  if(e.code==="55000")return "The dummy code is expired, revoked, archived or otherwise unavailable.";
+  if(e.code==="22023")return "Check the TEST- code format or claim details.";
+  if(e.status===404)return "The V1.9 SQL update may not be installed yet.";
+  return "The request could not be confirmed. Check the admin dashboard before retrying a claim submission.";
+}
+async function task(handler,noticeId){
+  if(!authorized||busy)return;
+  const version=generation;
+  busy=true;updateControls();
+  try{await handler(version);}
+  catch(e){
+    if(version!==generation)return;
+    if(e.status===401||e.status===403){await logout("Your authorized session ended. Sign in again.");}
+    else notice(noticeId,actionError(e),true);
+  }finally{if(version===generation){busy=false;updateControls();}}
+}
+$("claim-code").addEventListener("input",()=>{
+  verifiedCode="";notice("check-result");notice("claim-notice");updateControls();
+});
+$("check-code").addEventListener("click",()=>{
+  notice("check-result");notice("claim-notice");verifiedCode="";updateControls();
+  const p_code=normalizeCode();
+  if(!TEST_PATTERN.test(p_code)){notice("check-result","Enter a dummy TEST- code from the admin dashboard. Never enter real winning codes.",true);return;}
+  return task(async version=>{
+    const data=await rpc("sj_admin_claim_test_check",{p_code});
+    if(version!==generation)return;
+    const messages={claimed:"This dummy code already has a test claim.",revoked:"This dummy code was revoked.",expired:"This dummy code has expired.",inactive:"This promotion is archived or no longer an active private draft.",not_found:"No matching dummy code was found."};
+    if(data?.status==="ready"){
+      verifiedCode=p_code;
+      notice("check-result","Dummy code verified. Eligible for a fictional test claim.\n"+String(data.promotion_title??"")+" · "+String(data.prize_label??"")+"\nExpires "+formatDate(data.expires_at));
+    }else{
+      notice("check-result",messages[data?.status]||"The code could not be verified.",true);
+    }
+  },"check-result");
+});
+async function loadReceipt(reference,version){
+  clearTrack();notice("track-notice");
+  const data=await rpc("sj_admin_claim_test_receipt",{p_id:reference});
+  if(version!==generation)return;
+  if(data===null){notice("track-notice","No test claim was found for this reference and administrator account.",true);return;}
+  if(data?.reference?.toLowerCase()!==reference.toLowerCase()||!["pending","approved","rejected"].includes(data.status)||!/^[A-Z0-9]{4}$/.test(data.code_suffix))throw new Error("Invalid receipt");
+  const status=data.status;
+  $("track-heading").textContent=status==="pending"?"Awaiting review":status==="approved"?"Test claim approved":"Test claim rejected";
+  $("track-pill").textContent=status;$("track-pill").className="pill "+status;
+  $("track-promotion").textContent=String(data.promotion_title??"");
+  $("track-prize").textContent="Test prize: "+String(data.prize_label??"");
+  $("track-code").textContent="Dummy code ending: "+data.code_suffix;
+  $("track-dates").textContent="Submitted: "+formatDate(data.created_at)+(data.reviewed_at?"\nReviewed: "+formatDate(data.reviewed_at):"");
+  $("track-explanation").textContent=status==="pending"?"The claim is recorded in the private database. Review it in the Admin Dashboard.":status==="approved"?"The fictional claim was approved. No actual prize was awarded and no payment or email was sent.":"The fictional claim was rejected. No prize or payment was issued.";
+  $("track-card").hidden=false;
+}
+$("claim-test-form").addEventListener("submit",event=>{
+  event.preventDefault();notice("claim-notice");
+  const p_code=normalizeCode();
+  if(!TEST_PATTERN.test(p_code)||verifiedCode!==p_code){notice("claim-notice","Verify an unused dummy code before submitting.",true);return;}
+  return task(async version=>{
+    // The server checks eligibility again and atomically enforces one claim per test code.
+    verifiedCode="";updateControls();
+    const id=await rpc("sj_admin_submit_test_claim",{p_code,p_name:SAMPLE_NAME,p_email:SAMPLE_EMAIL});
+    if(version!==generation)return;
+    if(typeof id!=="string"||!UUID_PATTERN.test(id))throw new Error("Invalid claim reference");
+    $("claim-code").value="";notice("check-result");
+    $("receipt-output").value=id;$("receipt-box").hidden=false;$("copy-notice").textContent="";
+    $("track-reference").value=id;
+    notice("claim-notice","Fictional claim submitted to the private test database. No real claim, prize or email was sent.");
+    try{await loadReceipt(id,version);}
+    catch(e){
+      if(version!==generation)return;
+      if(e.status===401||e.status===403)await logout("Your session ended. Sign in to check the claim in the admin dashboard.");
+      else notice("track-notice","The claim was saved. Keep its reference and refresh the status again.",true);
+    }
+  },"claim-notice");
+});
+$("track-reference").addEventListener("input",()=>{clearTrack();notice("track-notice")});
+$("track-form").addEventListener("submit",event=>{
+  event.preventDefault();clearTrack();notice("track-notice");
+  const reference=$("track-reference").value.trim().toLowerCase();
+  if(!UUID_PATTERN.test(reference)){notice("track-notice","Enter a valid test claim reference number.",true);return;}
+  return task(version=>loadReceipt(reference,version),"track-notice");
+});
+$("copy-receipt").addEventListener("click",async()=>{
+  if(!authorized||!UUID_PATTERN.test($("receipt-output").value))return;
+  const version=generation;
+  try{await navigator.clipboard.writeText($("receipt-output").value);if(version===generation)$("copy-notice").textContent="Reference copied.";}
+  catch{if(version===generation){$("receipt-output").focus();$("receipt-output").select();$("copy-notice").textContent="Select and copy the reference manually."}}
+});
+refreshKeyField();updateControls();
+$("logout").addEventListener("click",()=>logout());
+for(const event of ["keydown","pointerdown","touchstart"])document.addEventListener(event,()=>{if(accessToken)lastActivity=Date.now()},{passive:true});
+setInterval(()=>{if(accessToken&&(Date.now()-lastActivity>15*60*1000||Date.now()>=deadline))logout("Your session ended for security. Sign in again.")},5000);
+window.addEventListener("pageshow",event=>{if(event.persisted)logout("Sign in again to continue.")});
+</script>
+</body>
+</html>
