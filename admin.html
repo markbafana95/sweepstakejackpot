@@ -175,6 +175,21 @@ td:first-child{width:40%;font-weight:700}
 .preview-card .fine{margin:0}
 .preview-card .note{margin:18px 0 0}
 @media(max-width:850px){.promotion-toolbar{grid-template-columns:1fr}.promotion-toolbar label{margin-bottom:3px}.prize-row{grid-template-columns:1fr 1fr}.prize-row label:first-child{grid-column:1/-1}.preview-card{padding:17px}}
+
+/* V2.4 announcement controls */
+.publication-panel{margin-top:20px}
+.publication-panel .form-row{align-items:end}
+.publication-panel .form-row button{margin-bottom:13px}
+.publication-blockers{color:#f3d28e;margin:8px 0 16px;padding-left:22px}
+.publication-blockers:empty{display:none}
+.publication-blockers li{margin:6px 0}
+.publication-confirm,.publication-connect{border:1px solid #4b624e;border-radius:12px;background:#122319;margin-top:16px;padding:18px}
+.publication-confirm h3,.publication-connect h3{color:var(--gold);font-size:17px;margin:0 0 10px}
+.publication-confirm label{display:flex;align-items:flex-start;gap:12px;line-height:1.5;margin:12px 0}
+.publication-confirm input[type=checkbox]{width:19px;height:19px;min-height:0;flex:0 0 19px;accent-color:#e5be68;margin-top:3px}
+#ann-withdraw{margin-top:14px}
+#ann-preview-description{white-space:pre-wrap}
+
 </style>
 </head>
 <body>
@@ -217,11 +232,11 @@ td:first-child{width:40%;font-weight:700}
   </section>
   <section id="dashboard-view" hidden>
     <div class="heading">
-      <div><span class="eyebrow">Management dashboard</span><h1>Welcome, Administrator</h1><p>Manage private promotions, test codes and simulated prize claims.</p></div>
+      <div><span class="eyebrow">Management dashboard</span><h1>Welcome, Administrator</h1><p>Manage promotion plans, launch announcements and private test history.</p></div>
       <div class="actions"><button id="refresh" class="btn secondary" type="button">Refresh</button><button id="new-draft" class="btn" type="button">+ New promotion</button></div>
     </div>
-    <div class="banner"><strong>Development mode.</strong><span>Private drafts, dummy TEST- codes and fictional claims only. Public entries, real codes, real claims and payouts remain disabled.</span></div>
-    <nav class="section-links" aria-label="Dashboard sections"><a href="#promotion-panel">Promotion management</a><a href="#draw-panel">Test entries &amp; draw</a><a href="#test-panel">Test code management</a><a href="#claim-panel">Test claim management</a></nav>
+    <div class="banner"><strong>Launch preparation.</strong><span>Public announcements require confirmed prizes and reviewed rules. Public entries, real codes, live claims and payouts remain disabled.</span></div>
+    <nav class="section-links" aria-label="Dashboard sections"><a href="#promotion-panel">Promotion management</a><a href="#announcement-panel">Launch control</a><a href="#draw-panel">Test entries &amp; draw</a><a href="#test-panel">Test code management</a><a href="#claim-panel">Test claim management</a></nav>
     <div id="dashboard-notice" class="notice" role="status" aria-live="polite" hidden></div>
     <div class="metrics" aria-label="Live database totals">
       <div class="metric"><span class="label">Total promotions</span><span class="value" id="total-promotions">—</span><span class="fine" id="draft-count">Drafts: —</span></div>
@@ -231,7 +246,7 @@ td:first-child{width:40%;font-weight:700}
     </div>
     <div class="dashboard-grid">
       <section id="promotion-panel" class="panel promotion-panel">
-        <div class="panel-head"><div><h2>Promotion management</h2><p>Plan, preview and organize private drafts. Nothing here is published.</p></div><span class="status">Private</span></div>
+        <div class="panel-head"><div><h2>Promotion management</h2><p>Plan, preview and organize private drafts. Publication is controlled separately below.</p></div><span class="status">Private</span></div>
         <div class="promotion-toolbar">
           <label>Search promotions<input id="promotion-search" type="search" placeholder="Search title or description" autocomplete="off"></label>
           <label>Category<select id="promotion-category"><option value="">All categories</option><option value="sweepstakes">Sweepstakes</option><option value="scratch">Scratch &amp; Win</option><option value="jackpots">Jackpots</option><option value="casino">Casino promotions</option></select></label>
@@ -320,6 +335,35 @@ td:first-child{width:40%;font-weight:700}
         <div class="note">Planning only. Dates, amounts and quantities are estimates, not confirmed funding, an offer, or a live prize inventory.</div>
       </article>
     </section>
+    <section id="announcement-panel" class="panel publication-panel">
+      <div class="panel-head"><div><h2>Launch control &amp; public listings</h2><p>Check a saved promotion and publish an announcement only when the real prize and official rules are confirmed.</p></div><span class="status">Entry closed</span></div>
+      <div class="note"><strong>Publication does not open entries.</strong> Only confirmed announcements are visible to the public. They automatically disappear on the planned entry start date. No live winning codes, claims or payments are enabled.</div>
+      <div class="form-row">
+        <label>Saved promotion<select id="ann-select"><option value="">Choose a saved promotion</option></select></label>
+        <button type="button" id="ann-check" class="btn secondary" disabled>Check launch readiness</button>
+      </div>
+      <div id="ann-notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div class="notice" id="ann-status" role="status" aria-live="polite">Choose a saved promotion and check readiness.</div>
+      <ul id="ann-blockers" class="publication-blockers"></ul>
+      <div id="ann-preview" class="preview-card" hidden>
+        <span class="pill" id="ann-preview-tag">Private preview</span><h3 id="ann-preview-title"></h3>
+        <p id="ann-preview-description"></p><ul class="launch-details" id="ann-preview-details"></ul>
+        <p class="fine">This announcement will not accept entries. The published details remain locked until withdrawal.</p>
+      </div>
+      <div id="ann-publish-box" class="publication-confirm" hidden>
+        <h3>Confirm before publishing</h3>
+        <label><input id="ann-funded" type="checkbox"> The stated prize is real, fully committed and available to award. It is not a placeholder.</label>
+        <label><input id="ann-rules" type="checkbox"> The legal sponsor, official rules, geography, applicable approvals and advertising disclosures have been independently reviewed and confirmed.</label>
+        <label><input id="ann-closed" type="checkbox"> I understand this is an announcement only, not an open promotion. Entries and claims remain closed.</label>
+        <button id="ann-publish" class="btn" type="button" disabled>Publish announcement</button>
+      </div>
+      <button id="ann-withdraw" class="btn secondary" type="button" hidden disabled>Withdraw announcement</button>
+      <div class="publication-connect">
+        <h3>Connect public website</h3><p class="fine">Download this configuration after signing in. It contains only your public project key, not your password, login token or bank details. Upload it alongside the V2.4 index.html.</p>
+        <button id="ann-config" class="btn secondary" type="button">Download public connection file</button>
+      </div>
+    </section>
+
     <section id="draw-panel" class="panel test-panel">
       <div class="panel-head"><div><h2>Test entries &amp; draw</h2><p>Rehearse one private random draw per sweepstakes draft.</p></div><span class="status">Test only</span></div>
       <div class="note">Fictional data only. Uses the saved country, minimum age and entry limit as test conditions. Regions, actual entry dates, funding and real-world eligibility are not verified. No public registration, real winners, payment or email.</div>
@@ -503,7 +547,7 @@ $("change-key").addEventListener("click",()=>{
 function failMessage(){return "The request could not be completed. Check your connection and try again. If it persists, contact the project owner.";}
 function resetSecrets(){
   accessToken="";factorId="";enrollmentPending=false;activeDraftId=null;promotions=[];lastActivity=0;deadline=0;
-  resetTestCodes();resetTestClaims();resetDraw();refreshKeyField();
+  resetTestCodes();resetTestClaims();resetDraw();resetAnnouncement();refreshKeyField();
   planBusy=false;clearPlanEditor();clearPreview();
   $("promotion-search").value="";$("promotion-category").value="";$("promotion-status").value="";
   $("promotion-empty").textContent="No promotions loaded.";
@@ -628,7 +672,7 @@ function renderDashboard(data){
   $("claims-rejected").textContent=numberOrDash(c.rejected);
   promotions=data.promotions.slice(0,100).filter(p=>p&&UUID_PATTERN.test(p.id));
   renderPromotionList();
-  syncPromotionChoices();syncDrawChoices();
+  syncPromotionChoices();syncDrawChoices();syncAnnouncementChoices();
 }
 function dateLabel(value){return typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)?value:"Not set";}
 function makeButton(text,handler){
@@ -645,10 +689,11 @@ function renderPromotionList(){
     testCell(row,categoryLabels[p.category]||p.category);
     testCell(row,p.starts_on||p.ends_on?dateLabel(p.starts_on)+" – "+dateLabel(p.ends_on):"Not set");
     const statusCell=testCell(row,""),status=document.createElement("span");
-    status.className="pill "+(p.status==="archived"?"archived":"");status.textContent=String(p.status??"");statusCell.appendChild(status);
+    status.className="pill "+(p.status==="archived"?"archived":"");status.textContent=p.announcement_active?"Announcement locked":String(p.status??"");statusCell.appendChild(status);
     const action=testCell(row,""),buttons=document.createElement("div");buttons.className="promo-actions";
     buttons.appendChild(makeButton("Preview",()=>showPromotionPreview(p)));
-    if(p.status==="draft"){
+    if(p.category==="sweepstakes"){buttons.appendChild(makeButton("Launch check",()=>{if(annBusy)return;$("ann-select").value=p.id;clearAnnouncement();$("announcement-panel").scrollIntoView();announcementTask("check");}));}
+    if(p.status==="draft"&&!p.announcement_active){
       const edit=makeButton("Edit",()=>openDraft(p));edit.disabled=planBusy;buttons.appendChild(edit);
       const archive=makeButton("Archive",()=>changeArchive(p,true));archive.disabled=planBusy;buttons.appendChild(archive);
     }else if(p.status==="archived"){
@@ -894,7 +939,7 @@ $("draft-form").addEventListener("submit",async event=>{
   }catch(e){
     if(version!==generation)return;
     if(e.status===401||e.status===403)await logout("Your session is no longer authorized. Sign in again.");
-    else notice("draft-notice",e.status===404?"Install the V2.1 SQL update before saving.":"Could not confirm the save. Refresh before retrying and check the draft details.",true);
+    else notice("draft-notice",e.status===404?"Install the V2.1 SQL update before saving.":e.code==="55000"?"This draft may be locked by a public announcement. Withdraw it in Launch control before editing.":"Could not confirm the save. Refresh before retrying and check the draft details.",true);
   }finally{if(version===generation)setPlanBusy(false);}
 });
 async function changeArchive(p,archive){
@@ -917,7 +962,7 @@ async function changeArchive(p,archive){
 function syncPromotionChoices(){
   const select=$("test-promotion"), previous=select.value;
   select.replaceChildren(new Option("Choose a draft",""));
-  for(const p of promotions.filter(p=>p.status==="draft"))select.add(new Option(String(p.title??"Draft"),p.id));
+  for(const p of promotions.filter(p=>p.status==="draft"&&!p.announcement_active))select.add(new Option(String(p.title??"Draft"),p.id));
   if([...select.options].some(o=>o.value===previous))select.value=previous;
   updateTestControls();
 }
@@ -1194,7 +1239,7 @@ function resetDraw(){
 function syncDrawChoices(){
   const select=$("draw-promotion"),previous=select.value;
   select.replaceChildren(new Option("Choose a promotion",""));
-  for(const p of promotions.filter(p=>["draft","archived"].includes(p.status))){
+  for(const p of promotions.filter(p=>["draft","archived"].includes(p.status)&&!p.announcement_active)){
     select.add(new Option(String(p.title??"Draft")+(p.status==="archived"?" (archived)":""),p.id));
   }
   select.value=[...select.options].some(o=>o.value===previous)?previous:"";
@@ -1361,6 +1406,124 @@ $("logout").addEventListener("click",()=>logout());
 for(const event of ["keydown","pointerdown","touchstart"]){document.addEventListener(event,()=>{if(accessToken)lastActivity=Date.now();},{passive:true});}
 setInterval(()=>{if(accessToken&&(Date.now()-lastActivity>15*60*1000||Date.now()>=deadline))logout("Your session ended for security. Sign in again.");},5000);
 window.addEventListener("pageshow",event=>{if(event.persisted)logout("Sign in again to continue.");});
+let annState=null,annBusy=false,annSequence=0;
+const annChecks=["ann-funded","ann-rules","ann-closed"];
+function clearAnnouncement(){
+  annState=null;
+  $("ann-preview").hidden=true;$("ann-publish-box").hidden=true;$("ann-withdraw").hidden=true;
+  $("ann-preview-details").replaceChildren();$("ann-blockers").replaceChildren();
+  for(const id of annChecks)$(id).checked=false;
+  updateAnnouncementControls();
+}
+function resetAnnouncement(){
+  annSequence++;annBusy=false;
+  $("ann-select").replaceChildren(new Option("Choose a saved promotion",""));
+  $("ann-status").textContent="Choose a saved promotion and check readiness.";
+  notice("ann-notice");clearAnnouncement();
+}
+function syncAnnouncementChoices(){
+  annSequence++;annBusy=false;
+  const old=$("ann-select").value,items=promotions.filter(p=>p.category==="sweepstakes");
+  $("ann-select").replaceChildren(new Option("Choose a saved promotion",""));
+  for(const p of items)$("ann-select").add(new Option(String(p.title||"Promotion")+" · "+p.status,p.id));
+  if(items.some(p=>p.id===old))$("ann-select").value=old;
+  $("ann-status").textContent="Check the saved draft before publication.";
+  notice("ann-notice");clearAnnouncement();
+}
+function updateAnnouncementControls(){
+  const selected=UUID_PATTERN.test($("ann-select").value);
+  const canPublish=!!annState&&!annState.announcement&&annState.blockers.length===0;
+  $("ann-select").disabled=annBusy;$("ann-check").disabled=annBusy||!selected;
+  $("ann-config").disabled=annBusy;
+  for(const id of annChecks)$(id).disabled=annBusy||!canPublish;
+  $("ann-publish").disabled=annBusy||!canPublish||!annChecks.every(id=>$(id).checked);
+  $("ann-withdraw").disabled=annBusy||!annState?.announcement;
+}
+function renderAnnouncement(data){
+  if(!data||!data.snapshot||!Array.isArray(data.blockers))throw new Error("Unexpected readiness response.");
+  clearAnnouncement();annState=data;
+  const s=data.announcement?.snapshot||data.snapshot;
+  $("ann-preview-title").textContent=String(s.title||"Promotion");
+  $("ann-preview-description").textContent=String(s.description||"No description yet.");
+  const fields=[
+    ["Sponsor",s.sponsor],["Market",marketLabels[s.market]||s.market],["Eligible regions",s.regions],
+    ["Minimum age",s.minimum_age],["Entry period",dateLabel(s.starts_on)+" – "+dateLabel(s.ends_on)],
+    ["Time zone",s.timezone],["Entry method",entryLabels[s.entry_method]||s.entry_method],
+    ["Entry limit",s.entry_limit?String(s.entry_limit)+" "+(periodLabels[s.limit_period]||""):""],
+    ["Draw date",dateLabel(s.draw_on)],["Claim deadline",dateLabel(s.claim_deadline)],
+    ["Official rules",s.rules_url],["Prizes",Array.isArray(s.prizes)?s.prizes.map(p=>String(p.quantity)+" × "+String(p.label)+(p.cash_amount?" — "+String(p.cash_currency)+" "+String(p.cash_amount)+" each":" — amount not set")).join(" · "):""],
+    ["Cash total",cashSummary(Array.isArray(s.prizes)?s.prizes:[])]
+  ];
+  for(const [label,value] of fields){
+    const li=document.createElement("li"),b=document.createElement("strong"),v=document.createElement("span");
+    b.textContent=label;v.textContent=String(value||"Not set");li.appendChild(b);li.appendChild(v);$("ann-preview-details").appendChild(li);
+  }
+  $("ann-preview").hidden=false;
+  if(data.announcement){
+    $("ann-status").textContent=data.announcement.visible?"Published announcement — entries closed.":"Announcement has reached its planned start date and is no longer visible. Entries remain closed.";
+    $("ann-preview-tag").textContent="Published snapshot";
+    $("ann-withdraw").hidden=false;
+  }else{
+    $("ann-preview-tag").textContent="Private preview";
+    $("ann-status").textContent=data.blockers.length?"Not ready to publish — complete the items below.":"Saved fields are complete. Confirm funding and review before publication.";
+    for(const reason of data.blockers){const li=document.createElement("li");li.textContent=String(reason);$("ann-blockers").appendChild(li);}
+    $("ann-publish-box").hidden=data.blockers.length!==0;
+  }
+  updateAnnouncementControls();
+}
+async function announcementTask(action){
+  if(annBusy)return;
+  const id=$("ann-select").value,version=generation,seq=++annSequence;
+  if(!UUID_PATTERN.test(id))return;
+  const active=()=>version===generation&&seq===annSequence&&$("ann-select").value===id;
+  annBusy=true;notice("ann-notice");updateAnnouncementControls();
+  try{
+    if(action==="publish"){
+      const previous=annState;
+      if(!previous||previous.announcement||previous.blockers.length||!annChecks.every(k=>$(k).checked))return;
+      if(!confirm("Publish this exact announcement to the public website? Entries will remain closed. Only publish confirmed, funded prizes and reviewed rules."))return;
+      const response=await rpc("sj_admin_publish_announcement",{p_id:id,p_expected_snapshot:previous.snapshot,p_confirm_funded:true,p_confirm_rules:true,p_confirm_announcement_only:true});
+      if(!active())return;
+      if(!UUID_PATTERN.test(response||""))throw new Error("Unexpected publication response.");
+    }else if(action==="withdraw"){
+      const previous=annState?.announcement;
+      if(!previous||!UUID_PATTERN.test(previous.id)||!confirm("Withdraw this announcement from the public website? This does not delete the draft or history."))return;
+      const response=await rpc("sj_admin_withdraw_announcement",{p_id:id,p_announcement_id:previous.id});
+      if(!active())return;
+      if(response!==true)throw new Error("Unexpected withdrawal response.");
+    }
+    const data=await rpc("sj_admin_announcement_view",{p_id:id});
+    if(!active())return;
+    renderAnnouncement(data);
+    const p=promotions.find(p=>p.id===id);
+    if(p){p.announcement_active=!!data.announcement;renderPromotionList();syncPromotionChoices();syncDrawChoices();}
+    if(action==="publish")notice("ann-notice","Announcement saved. Entries are still closed. Check the public directory.");
+    if(action==="withdraw")notice("ann-notice","Announcement withdrawn. Existing records are preserved.");
+  }catch(e){
+    if(!active())return;
+    if(e.status===401||e.code==="42501"){await logout("Your session is no longer authorized. Sign in again.");return;}
+    clearAnnouncement();$("ann-status").textContent="Readiness unavailable. Check again before any action.";
+    notice("ann-notice","Request could not be confirmed. Check readiness again; do not assume publication or withdrawal succeeded.",true);
+  }finally{
+    if(active()){annBusy=false;updateAnnouncementControls();}
+  }
+}
+$("ann-select").addEventListener("change",()=>{
+  clearAnnouncement();notice("ann-notice");$("ann-status").textContent="Check the saved draft before publication.";
+});
+$("ann-check").addEventListener("click",()=>announcementTask("check"));
+$("ann-publish").addEventListener("click",()=>announcementTask("publish"));
+$("ann-withdraw").addEventListener("click",()=>announcementTask("withdraw"));
+for(const id of annChecks)$(id).addEventListener("change",updateAnnouncementControls);
+$("ann-config").addEventListener("click",()=>{
+  if(!accessToken||!isPublishable(apiKey))return;
+  // Contains only the already-used, low-privilege publishable key. Never export a session token.
+  const url=URL.createObjectURL(new Blob([JSON.stringify({publishable_key:apiKey},null,2)+"\n"],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download="promotion-config.json";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  notice("ann-notice","Public configuration downloaded. Upload promotion-config.json alongside index.html in GitHub.");
+});
+
 </script>
 </body>
 </html>
